@@ -1,0 +1,29 @@
+{
+  "NAV": {
+    "HOME": "Inicio",
+    "CATALOG": "Catálogo",
+    "CREATE": "Crear quiz"
+  },
+  "HOME": {
+    "BADGE": "Plataforma de Quiz Interactiva",
+    "TITLE_PREFIX": "Bienvenido a",
+    "SUBTITLE": "Pon a prueba tus conocimientos en diversos cuestionarios, sigue tu progreso y crea tus propios quizzes en pocos clics.",
+    "CTA_CATALOG": "Explorar catálogo",
+    "CTA_CREATE": "Crear un quiz",
+    "STAT_QUIZZES": "Quizzes disponibles",
+    "STAT_QUESTIONS": "Preguntas en total",
+    "STAT_CATEGORIES": "Categorías"
+  },
+  "CATALOG": {
+    "TITLE": "Catálogo de Quizzes",
+    "SUBTITLE": "Elige un cuestionario por tema o nivel de dificultad para empezar.",
+    "CREATE_BTN": "+ Crear un quiz",
+    "SEARCH_LABEL": "Buscar",
+    "SEARCH_PLACEHOLDER": "Buscar un quiz...",
+    "CATEGORY_LABEL": "Categoría",
+    "DIFFICULTY_LABEL": "Dificultad",
+    "ALL": "Todas",
+    "EMPTY": "Ningún quiz coincide con tus criterios.",
+    "RESET": "Restablecer filtros"
+  }
+}

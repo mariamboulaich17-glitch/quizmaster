@@ -1,0 +1,33 @@
+<article class="carte-quiz">
+  <div class="carte-quiz__entete">
+    <span class="carte-quiz__categorie">{{ quiz().categorie }}</span>
+    <span
+      class="carte-quiz__difficulte"
+      [class.carte-quiz__difficulte--facile]="quiz().difficulte === 'Facile'"
+      [class.carte-quiz__difficulte--moyen]="quiz().difficulte === 'Moyen'"
+      [class.carte-quiz__difficulte--difficile]="quiz().difficulte === 'Difficile'"
+    >
+      {{ quiz().difficulte }}
+    </span>
+  </div>
+
+  <h3 class="carte-quiz__titre">{{ quiz().titre }}</h3>
+
+  <p class="carte-quiz__infos">
+    <span>{{ quiz().questions.length }} questions</span>
+    @if (quiz().dureeParQuestion) {
+      <span class="carte-quiz__separateur">•</span>
+      <span>{{ quiz().dureeParQuestion }}s / question</span>
+    }
+  </p>
+
+  <div class="carte-quiz__actions">
+    <a
+      class="carte-quiz__bouton"
+      [routerLink]="['/quiz', quiz().id]"
+      (click)="onDemarrer()"
+    >
+      Commencer le quiz
+    </a>
+  </div>
+</article>

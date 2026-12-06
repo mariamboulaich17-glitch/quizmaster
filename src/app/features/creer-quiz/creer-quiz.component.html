@@ -1,0 +1,139 @@
+<section class="creer-quiz">
+  <div class="creer-quiz__entete">
+    <div>
+      <h1 class="creer-quiz__titre">Créer un nouveau quiz</h1>
+      <p class="creer-quiz__sous-titre">
+        Renseignez les informations générales et ajoutez au moins {{ minQuestions }} questions avec 4 choix.
+      </p>
+    </div>
+    <a class="creer-quiz__lien-retour" routerLink="/catalogue">Retour au catalogue</a>
+  </div>
+
+  <form class="creer-quiz__form" [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
+    <div class="creer-quiz__bloc">
+      <h2 class="creer-quiz__sous-titre-bloc">Informations générales</h2>
+
+      <div class="creer-quiz__grille-infos">
+        <div class="champ">
+          <label for="titre">Titre du quiz *</label>
+          <input id="titre" type="text" formControlName="titre" placeholder="Ex. Fondamentaux Angular" />
+          @if (soumis() && form.get('titre')?.invalid) {
+            <span class="erreur">Le titre est requis (3 caractères minimum).</span>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="categorie">Catégorie *</label>
+          <input id="categorie" type="text" formControlName="categorie" placeholder="Ex. Développement Web" />
+          @if (soumis() && form.get('categorie')?.invalid) {
+            <span class="erreur">La catégorie est requise.</span>
+          }
+        </div>
+
+        <div class="champ">
+          <label for="difficulte">Difficulté *</label>
+          <select id="difficulte" formControlName="difficulte">
+            @for (diff of difficultes; track diff) {
+              <option [value]="diff">{{ diff }}</option>
+            }
+          </select>
+        </div>
+
+        <div class="champ">
+        <label for="duree">Durée par question (secondes) *</label>
+        <input
+            id="duree"
+            type="number"
+            min="5"
+            max="120"
+            formControlName="dureeParQuestion"
+        />
+        @if ((soumis() || form.get('dureeParQuestion')?.touched) && form.get('dureeParQuestion')?.invalid) {
+            <span class="erreur">
+            La durée est obligatoire et doit être comprise entre 5 et 120 secondes.
+            </span>
+        }
+        </div>        
+      </div>
+    </div>
+
+    <div class="creer-quiz__bloc" formArrayName="questions">
+      <div class="creer-quiz__questions-header">
+        <h2 class="creer-quiz__sous-titre-bloc">
+          Questions ({{ questionsArray.length }} / {{ minQuestions }} minimum)
+        </h2>
+        <button type="button" class="btn btn--secondaire" (click)="ajouterQuestion()">
+          + Ajouter une question
+        </button>
+      </div>
+
+      @if (soumis() && questionsArray.errors?.['minQuestions']) {
+        <p class="erreur">Il faut au moins {{ minQuestions }} questions complètes.</p>
+      }
+
+      <div class="creer-quiz__liste-questions">
+        @for (qGroup of questionsArray.controls; track $index; let qIndex = $index) {
+          <div class="question-card" [formGroupName]="qIndex">
+            <div class="question-card__top">
+              <strong>Question {{ qIndex + 1 }}</strong>
+              @if (questionsArray.length > minQuestions) {
+                <button
+                  type="button"
+                  class="btn-supprimer"
+                  (click)="supprimerQuestion(qIndex)"
+                >
+                  Supprimer
+                </button>
+              }
+            </div>
+
+            <div class="champ">
+              <label [for]="'enonce-' + qIndex">Énoncé de la question *</label>
+              <input
+                [id]="'enonce-' + qIndex"
+                type="text"
+                formControlName="enonce"
+                placeholder="Saisissez la question..."
+              />
+              @if (soumis() && qGroup.get('enonce')?.invalid) {
+                <span class="erreur">L'énoncé est requis (4 caractères minimum).</span>
+              }
+            </div>
+
+            <div class="question-card__options" formArrayName="options">
+              @for (optCtrl of optionsArray(qIndex).controls; track $index; let oIndex = $index) {
+                <div class="champ">
+                  <label [for]="'opt-' + qIndex + '-' + oIndex">Choix {{ oIndex + 1 }} *</label>
+                  <input
+                    [id]="'opt-' + qIndex + '-' + oIndex"
+                    type="text"
+                    [formControlName]="oIndex"
+                    [placeholder]="'Option ' + (oIndex + 1)"
+                  />
+                  @if (soumis() && optCtrl.invalid) {
+                    <span class="erreur">Choix requis.</span>
+                  }
+                </div>
+              }
+            </div>
+
+            <div class="champ">
+              <label [for]="'bonne-' + qIndex">Bonne réponse *</label>
+              <select [id]="'bonne-' + qIndex" formControlName="bonneReponseIndex">
+                @for (optCtrl of optionsArray(qIndex).controls; track $index; let oIndex = $index) {
+                  <option [value]="oIndex">Choix {{ oIndex + 1 }}</option>
+                }
+              </select>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+
+    <div class="creer-quiz__pied">
+      <button type="submit" class="btn btn--primaire">
+        Enregistrer le quiz
+      </button>
+    </div>
+  </form>
+</section>

@@ -1,0 +1,33 @@
+<section class="accueil">
+  <div class="accueil__hero">
+    <span class="accueil__badge">Plateforme de Quiz Interactive</span>
+    <h1 class="accueil__titre">Bienvenue sur <span>QuizMaster</span></h1>
+    <p class="accueil__sous-titre">
+      Testez vos connaissances sur des quiz variés, suivez votre progression et créez vos propres questionnaires en quelques clics.
+    </p>
+
+    <div class="accueil__actions">
+      <a class="accueil__btn accueil__btn--primaire" routerLink="/catalogue">
+        Explorer le catalogue
+      </a>
+      <a class="accueil__btn accueil__btn--secondaire" routerLink="/creer-quiz">
+        Créer un quiz
+      </a>
+    </div>
+  </div>
+
+  <div class="accueil__stats">
+    <div class="accueil__stat-card">
+      <span class="accueil__stat-valeur">{{ nombreQuizzes() }}</span>
+      <span class="accueil__stat-label">Quiz disponibles</span>
+    </div>
+    <div class="accueil__stat-card">
+      <span class="accueil__stat-valeur">{{ totalQuestions() }}</span>
+      <span class="accueil__stat-label">Questions au total</span>
+    </div>
+    <div class="accueil__stat-card">
+      <span class="accueil__stat-valeur">{{ categoriesCount() }}</span>
+      <span class="accueil__stat-label">Catégories</span>
+    </div>
+  </div>
+</section>

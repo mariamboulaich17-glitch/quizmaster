@@ -1,0 +1,194 @@
+[
+  {
+    "id": "quiz-web-1",
+    "titre": "Fondamentaux du Web & HTML/CSS",
+    "categorie": "Développement Web",
+    "difficulte": "Facile",
+    "dureeParQuestion": 20,
+    "questions": [
+      {
+        "id": "q1",
+        "enonce": "Quelle balise HTML définit le titre principal d'une page ?",
+        "choix": [
+          { "id": "a", "texte": "<header>" },
+          { "id": "b", "texte": "<h1>" },
+          { "id": "c", "texte": "<title>" },
+          { "id": "d", "texte": "<main>" }
+        ],
+        "bonneReponseId": "b"
+      },
+      {
+        "id": "q2",
+        "enonce": "Quelle propriété CSS permet d'activer une mise en page flexible sur un conteneur ?",
+        "choix": [
+          { "id": "a", "texte": "display: block" },
+          { "id": "b", "texte": "position: flex" },
+          { "id": "c", "texte": "display: flex" },
+          { "id": "d", "texte": "align-items: flex" }
+        ],
+        "bonneReponseId": "c"
+      },
+      {
+        "id": "q3",
+        "enonce": "Quel attribut HTML rend un champ de formulaire obligatoire ?",
+        "choix": [
+          { "id": "a", "texte": "required" },
+          { "id": "b", "texte": "validate" },
+          { "id": "c", "texte": "mandatory" },
+          { "id": "d", "texte": "checked" }
+        ],
+        "bonneReponseId": "a"
+      },
+      {
+        "id": "q4",
+        "enonce": "Quelle unité CSS s'adapte à la largeur de la fenêtre (viewport) ?",
+        "choix": [
+          { "id": "a", "texte": "px" },
+          { "id": "b", "texte": "em" },
+          { "id": "c", "texte": "vw" },
+          { "id": "d", "texte": "pt" }
+        ],
+        "bonneReponseId": "c"
+      },
+      {
+        "id": "q5",
+        "enonce": "Quel statut HTTP indique qu'une ressource a été trouvée avec succès ?",
+        "choix": [
+          { "id": "a", "texte": "404" },
+          { "id": "b", "texte": "500" },
+          { "id": "c", "texte": "301" },
+          { "id": "d", "texte": "200" }
+        ],
+        "bonneReponseId": "d"
+      }
+    ]
+  },
+  {
+    "id": "quiz-angular-2",
+    "titre": "Angular Moderne & TypeScript",
+    "categorie": "Frontend",
+    "difficulte": "Moyen",
+    "dureeParQuestion": 25,
+    "questions": [
+      {
+        "id": "q1",
+        "enonce": "Quelle fonction crée un signal réactif modifiable en Angular ?",
+        "choix": [
+          { "id": "a", "texte": "signal()" },
+          { "id": "b", "texte": "effect()" },
+          { "id": "c", "texte": "computed()" },
+          { "id": "d", "texte": "inject()" }
+        ],
+        "bonneReponseId": "a"
+      },
+      {
+        "id": "q2",
+        "enonce": "Quelle syntaxe de contrôle remplace *ngIf dans les templates modernes ?",
+        "choix": [
+          { "id": "a", "texte": "#if" },
+          { "id": "b", "texte": "@if" },
+          { "id": "c", "texte": "$if" },
+          { "id": "d", "texte": "*if" }
+        ],
+        "bonneReponseId": "b"
+      },
+      {
+        "id": "q3",
+        "enonce": "À quoi sert FormArray dans les Reactive Forms ?",
+        "choix": [
+          { "id": "a", "texte": "À traduire le formulaire en plusieurs langues" },
+          { "id": "b", "texte": "À gérer une liste dynamique de contrôles ou groupes" },
+          { "id": "c", "texte": "À envoyer un formulaire sans validation" },
+          { "id": "d", "texte": "À remplacer le routeur Angular" }
+        ],
+        "bonneReponseId": "b"
+      },
+      {
+        "id": "q4",
+        "enonce": "Quel mot-clé TypeScript permet de déclarer une interface exportée ?",
+        "choix": [
+          { "id": "a", "texte": "export interface" },
+          { "id": "b", "texte": "public struct" },
+          { "id": "c", "texte": "module interface" },
+          { "id": "d", "texte": "declare type" }
+        ],
+        "bonneReponseId": "a"
+      },
+      {
+        "id": "q5",
+        "enonce": "Quelle propriété est recommandée dans @for pour optimiser le rendu de liste ?",
+        "choix": [
+          { "id": "a", "texte": "key" },
+          { "id": "b", "texte": "indexOnly" },
+          { "id": "c", "texte": "track" },
+          { "id": "d", "texte": "bind" }
+        ],
+        "bonneReponseId": "c"
+      }
+    ]
+  },
+  {
+    "id": "quiz-algo-3",
+    "titre": "Logique, Données & Architecture",
+    "categorie": "Informatique",
+    "difficulte": "Difficile",
+    "dureeParQuestion": 30,
+    "questions": [
+      {
+        "id": "q1",
+        "enonce": "Quelle est la complexité temporelle moyenne d'une recherche dans une table de hachage ?",
+        "choix": [
+          { "id": "a", "texte": "O(n)" },
+          { "id": "b", "texte": "O(log n)" },
+          { "id": "c", "texte": "O(1)" },
+          { "id": "d", "texte": "O(n log n)" }
+        ],
+        "bonneReponseId": "c"
+      },
+      {
+        "id": "q2",
+        "enonce": "Quelle méthode convertit un objet JavaScript en chaîne JSON pour localStorage ?",
+        "choix": [
+          { "id": "a", "texte": "JSON.parse()" },
+          { "id": "b", "texte": "JSON.stringify()" },
+          { "id": "c", "texte": "Object.toJSON()" },
+          { "id": "d", "texte": "String.fromJSON()" }
+        ],
+        "bonneReponseId": "b"
+      },
+      {
+        "id": "q3",
+        "enonce": "Quel avantage apporte le lazy loading sur les routes d'une application ?",
+        "choix": [
+          { "id": "a", "texte": "Charger un module/composant uniquement à la navigation" },
+          { "id": "b", "texte": "Supprimer le besoin de TypeScript" },
+          { "id": "c", "texte": "Sauvegarder automatiquement dans une base SQL" },
+          { "id": "d", "texte": "Désactiver le CSS sur mobile" }
+        ],
+        "bonneReponseId": "a"
+      },
+      {
+        "id": "q4",
+        "enonce": "Dans un signal computed(), quand la valeur dérivée est-elle recalculée ?",
+        "choix": [
+          { "id": "a", "texte": "Uniquement au rechargement complet du navigateur" },
+          { "id": "b", "texte": "Toutes les millisecondes en boucle infinie" },
+          { "id": "c", "texte": "Lorsque les signaux dont elle dépend changent" },
+          { "id": "d", "texte": "Uniquement lors d'un clic droit" }
+        ],
+        "bonneReponseId": "c"
+      },
+      {
+        "id": "q5",
+        "enonce": "Quelle largeur minimale d'écran est souvent vérifiée pour la compatibilité mobile ?",
+        "choix": [
+          { "id": "a", "texte": "120 px" },
+          { "id": "b", "texte": "320 px" },
+          { "id": "c", "texte": "640 px" },
+          { "id": "d", "texte": "1024 px" }
+        ],
+        "bonneReponseId": "b"
+      }
+    ]
+  }
+]

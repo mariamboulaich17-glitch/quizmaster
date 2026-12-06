@@ -1,0 +1,29 @@
+{
+  "NAV": {
+    "HOME": "Home",
+    "CATALOG": "Catalog",
+    "CREATE": "Create Quiz"
+  },
+  "HOME": {
+    "BADGE": "Interactive Quiz Platform",
+    "TITLE_PREFIX": "Welcome to",
+    "SUBTITLE": "Test your knowledge across varied quizzes, track your progress, and create your own quizzes in a few clicks.",
+    "CTA_CATALOG": "Explore catalog",
+    "CTA_CREATE": "Create a quiz",
+    "STAT_QUIZZES": "Available quizzes",
+    "STAT_QUESTIONS": "Total questions",
+    "STAT_CATEGORIES": "Categories"
+  },
+  "CATALOG": {
+    "TITLE": "Quiz Catalog",
+    "SUBTITLE": "Pick a quiz by topic or difficulty level to get started.",
+    "CREATE_BTN": "+ Create quiz",
+    "SEARCH_LABEL": "Search",
+    "SEARCH_PLACEHOLDER": "Search a quiz...",
+    "CATEGORY_LABEL": "Category",
+    "DIFFICULTY_LABEL": "Difficulty",
+    "ALL": "All",
+    "EMPTY": "No quiz matches your filters.",
+    "RESET": "Reset filters"
+  }
+}
