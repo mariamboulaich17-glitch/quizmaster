@@ -1,0 +1,123 @@
+{
+  "NAV": {
+    "HOME": "Accueil",
+    "CATALOG": "Catalogue",
+    "CREATE": "Créer un quiz",
+    "LANGUAGE": "Langue",
+    "MAIN": "Navigation principale",
+    "HISTORY": "Historique",
+    "DARK": "Mode sombre"
+  },
+  "HOME": {
+    "BADGE": "Plateforme de quiz interactifs",
+    "TITLE_PREFIX": "Bienvenue sur",
+    "SUBTITLE": "Testez vos connaissances sur des quiz variés, suivez votre progression et créez vos propres questionnaires en quelques clics.",
+    "CTA_CATALOG": "Explorer le catalogue",
+    "CTA_CREATE": "Créer un quiz",
+    "STAT_QUIZZES": "Quiz disponibles",
+    "STAT_QUESTIONS": "Questions au total",
+    "STAT_CATEGORIES": "Catégories"
+  },
+  "CATALOG": {
+    "TITLE": "Catalogue des quiz",
+    "SUBTITLE": "Choisissez un quiz par thème ou niveau de difficulté pour démarrer.",
+    "CREATE_BTN": "+ Créer un quiz",
+    "SEARCH_LABEL": "Recherche",
+    "SEARCH_PLACEHOLDER": "Rechercher un quiz…",
+    "CATEGORY_LABEL": "Catégorie",
+    "DIFFICULTY_LABEL": "Difficulté",
+    "ALL": "Toutes",
+    "EMPTY": "Aucun quiz ne correspond à vos critères.",
+    "RESET": "Réinitialiser les filtres",
+    "LOADING": "Chargement des quiz…",
+    "LOAD_ERROR": "Impossible de charger les quiz."
+  },
+  "DIFFICULTY": {
+    "Facile": "Facile",
+    "Moyen": "Moyen",
+    "Difficile": "Difficile"
+  },
+  "CARD": {
+    "QUESTIONS": "Questions : {nombre}",
+    "TIME": "{duree} s par question",
+    "START": "Commencer le quiz"
+  },
+  "CREATE": {
+    "TITLE": "Créer un nouveau quiz",
+    "SUBTITLE": "Renseignez les informations générales et ajoutez au moins {minimum} questions avec 4 choix.",
+    "BACK": "Retour au catalogue",
+    "GENERAL": "Informations générales",
+    "QUIZ_TITLE": "Titre du quiz *",
+    "TITLE_PLACEHOLDER": "Ex. Fondamentaux Angular",
+    "TITLE_ERROR": "Le titre est requis (3 caractères minimum).",
+    "CATEGORY": "Catégorie *",
+    "CATEGORY_PLACEHOLDER": "Ex. Développement Web",
+    "CATEGORY_ERROR": "La catégorie est requise.",
+    "DIFFICULTY": "Difficulté *",
+    "TIME": "Durée par question (secondes) *",
+    "TIME_ERROR": "La durée est obligatoire et doit être comprise entre 5 et 120 secondes.",
+    "QUESTIONS": "Questions ({nombre} / {minimum} minimum)",
+    "ADD_QUESTION": "+ Ajouter une question",
+    "MIN_ERROR": "Il faut au moins {minimum} questions complètes.",
+    "QUESTION": "Question {numero}",
+    "REMOVE": "Supprimer",
+    "PROMPT": "Énoncé de la question *",
+    "PROMPT_PLACEHOLDER": "Saisissez la question…",
+    "PROMPT_ERROR": "L’énoncé est requis (4 caractères minimum).",
+    "REQUIRED_CHOICE": "Choix {numero} *",
+    "CHOICE": "Choix {numero}",
+    "CHOICE_ERROR": "Choix requis.",
+    "CORRECT_ANSWER": "Bonne réponse *",
+    "SAVE": "Enregistrer le quiz"
+  },
+  "PLAY": {
+    "LOADING": "Chargement du quiz…",
+    "UNAVAILABLE": "Ce quiz est indisponible.",
+    "BACK": "Retour au catalogue",
+    "PSEUDO": "Pseudo",
+    "PSEUDO_PLACEHOLDER": "Saisissez votre pseudo",
+    "START": "Commencer le quiz",
+    "TIMER": "Temps restant",
+    "PROGRESS": "Question {current} sur {total}",
+    "SCORE": "Score",
+    "VALIDATE": "Valider la réponse",
+    "NEXT": "Question suivante",
+    "SHOW_RESULTS": "Voir les résultats",
+    "CORRECT": "Bonne réponse !",
+    "INCORRECT": "Réponse incorrecte.",
+    "TIMEOUT": "Temps écoulé."
+  },
+  "RESULTS": {
+    "TITLE": "Résultats du quiz : {quiz}",
+    "REPLAY": "Rejouer",
+    "BACK": "Retour au catalogue",
+    "REVIEW": "Correction",
+    "YOUR_ANSWER": "Votre réponse",
+    "CORRECT_ANSWER": "Bonne réponse",
+    "UNANSWERED": "Aucune réponse",
+    "EMPTY": "Aucun résultat à afficher.",
+    "ELAPSED": "Temps écoulé",
+    "PERFECT": "Score parfait !",
+    "EXCELLENT": "Excellent résultat !",
+    "GOOD": "Bon résultat !",
+    "RETRY": "Réessayez !",
+    "CORRECT": "Correct",
+    "INCORRECT": "Incorrect"
+  },
+  "HISTORY": {
+    "TITLE": "Historique des parties",
+    "EMPTY": "Aucune partie enregistrée.",
+    "CLEAR": "Effacer l’historique",
+    "CATALOG": "Retour au catalogue",
+    "QUIZ": "Quiz",
+    "SCORE": "Score",
+    "DATE": "Date"
+  },
+  "LEADERBOARD": {
+    "TITLE": "Classement local",
+    "EMPTY": "Aucun score pour ce quiz.",
+    "PLAYER": "Joueur",
+    "SCORE": "Score",
+    "POSITION": "Rang"
+  }
+}

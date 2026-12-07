@@ -1,0 +1,26 @@
+<section class="classement">
+  <h2>{{ traduction.traduire('LEADERBOARD.TITLE') }}</h2>
+
+  @if (classement().length > 0) {
+    <table [attr.aria-label]="traduction.traduire('LEADERBOARD.TITLE')">
+      <thead>
+        <tr>
+          <th scope="col">{{ traduction.traduire('LEADERBOARD.POSITION') }}</th>
+          <th scope="col">{{ traduction.traduire('LEADERBOARD.PLAYER') }}</th>
+          <th scope="col">{{ traduction.traduire('LEADERBOARD.SCORE') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (entree of classement(); track $index) {
+          <tr>
+            <td>{{ $index + 1 }}</td>
+            <td><bdi>{{ entree.pseudo }}</bdi></td>
+            <td><bdi dir="ltr">{{ entree.score }} / {{ entree.total }}</bdi></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p>{{ traduction.traduire('LEADERBOARD.EMPTY') }}</p>
+  }
+</section>

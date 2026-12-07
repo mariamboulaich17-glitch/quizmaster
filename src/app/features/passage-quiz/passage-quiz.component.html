@@ -1,0 +1,89 @@
+@if (chargement()) {
+  <p role="status">{{ traduction.traduire('PLAY.LOADING') }}</p>
+} @else if (quiz(); as actif) {
+  <header class="entete">
+    <h1>{{ actif.titre }}</h1>
+    @if (pseudo()) {
+      <div class="chrono" [class.urgence]="timer.urgence()">
+        {{ traduction.traduire('PLAY.TIMER') }} <bdi>{{ timer.formate() }}</bdi>
+      </div>
+    }
+  </header>
+
+  @if (!actif.questions.length) {
+    <p>{{ traduction.traduire('PLAY.UNAVAILABLE') }}</p>
+    <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
+  } @else if (!pseudo()) {
+    <form class="demarrage" (submit)="demarrer($event)">
+      <label for="pseudo">{{ traduction.traduire('PLAY.PSEUDO') }}</label>
+      <input
+        id="pseudo"
+        name="pseudo"
+        #saisie
+        type="text"
+        autocomplete="nickname"
+        maxlength="24"
+        required
+        [value]="pseudoSaisi()"
+        [placeholder]="traduction.traduire('PLAY.PSEUDO_PLACEHOLDER')"
+        (input)="pseudoSaisi.set(saisie.value)"
+      />
+      <button type="submit" class="primaire" [disabled]="!pseudoSaisi().trim()">
+        {{ traduction.traduire('PLAY.START') }}
+      </button>
+    </form>
+  } @else if (question(); as courante) {
+    <app-barre-progression
+      [courant]="index() + 1"
+      [total]="total()"
+      [libelle]="traduction.traduire('PLAY.PROGRESS', { current: index() + 1, total: total() })"
+    />
+    <div class="score">{{ traduction.traduire('PLAY.SCORE') }} <bdi>{{ score() }} / {{ total() }}</bdi></div>
+    <h2 class="enonce">{{ courante.enonce }}</h2>
+
+    <div class="options">
+      @for (choix of courante.choix; track choix.id) {
+        <button
+          type="button"
+          class="option"
+          [class.selectionne]="!reponse() && selection() === choix.id"
+          [class.correcte]="reponse() && courante.bonneReponseId === choix.id"
+          [class.incorrecte]="reponse()?.reponseSelectionneeId === choix.id && courante.bonneReponseId !== choix.id"
+          [attr.aria-pressed]="selection() === choix.id"
+          [disabled]="!!reponse()"
+          (click)="choisir(choix.id)"
+        >
+          {{ choix.texte }}
+        </button>
+      }
+    </div>
+
+    @if (reponse(); as correction) {
+      <p class="feedback" role="status" [class.ok]="correction.estCorrecte">
+        @if (correction.estCorrecte) {
+          {{ traduction.traduire('PLAY.CORRECT') }}
+        } @else {
+          {{ traduction.traduire(correction.reponseSelectionneeId === null ? 'PLAY.TIMEOUT' : 'PLAY.INCORRECT') }}
+          {{ traduction.traduire('RESULTS.CORRECT_ANSWER') }} <bdi>{{ correction.texteCorrect }}</bdi>
+        }
+      </p>
+    }
+
+    <div class="actions">
+      @if (!reponse()) {
+        <button type="button" class="primaire" [disabled]="selection() === null" (click)="valider()">
+          {{ traduction.traduire('PLAY.VALIDATE') }}
+        </button>
+      } @else {
+        <button type="button" class="primaire" (click)="suivant()">
+          {{ traduction.traduire(estDerniere() ? 'PLAY.SHOW_RESULTS' : 'PLAY.NEXT') }}
+        </button>
+      }
+    </div>
+  }
+
+  <app-classement [quizId]="actif.id" />
+} @else {
+  <p>{{ traduction.traduire('PLAY.UNAVAILABLE') }}</p>
+  <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
+}

@@ -1,0 +1,34 @@
+@if (resultat(); as partie) {
+  <section class="carte">
+    <h1>{{ traduction.traduire('RESULTS.TITLE', { quiz: partie.quizTitre }) }}</h1>
+    <div class="score"><bdi>{{ partie.score }} / {{ partie.total }}</bdi></div>
+    <div class="pct" [class.bon]="partie.tauxReussite >= 50"><bdi>{{ partie.tauxReussite }} %</bdi></div>
+    <p>{{ traduction.traduire(message()) }}</p>
+    @if (partie.dureeUtilisee !== undefined) {
+      <p>{{ traduction.traduire('RESULTS.ELAPSED') }} <bdi>{{ formaterTemps(partie.dureeUtilisee) }}</bdi></p>
+    }
+
+    <div class="actions">
+      <a class="btn" [routerLink]="['/quiz', partie.quizId]">{{ traduction.traduire('RESULTS.REPLAY') }}</a>
+      <a class="btn secondaire" routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+    </div>
+  </section>
+
+  <h2>{{ traduction.traduire('RESULTS.REVIEW') }}</h2>
+  @for (detail of details(); track detail.questionId; let numero = $index) {
+    <article class="detail" [class.juste]="detail.estCorrecte">
+      <h3>{{ numero + 1 }}. {{ detail.enonce }}</h3>
+      <strong>{{ traduction.traduire(detail.estCorrecte ? 'RESULTS.CORRECT' : 'RESULTS.INCORRECT') }}</strong>
+      <p>
+        {{ traduction.traduire('RESULTS.YOUR_ANSWER') }}
+        <bdi>{{ detail.texteChoisi ?? traduction.traduire('RESULTS.UNANSWERED') }}</bdi>
+      </p>
+      @if (!detail.estCorrecte && detail.texteCorrect !== undefined) {
+        <p>{{ traduction.traduire('RESULTS.CORRECT_ANSWER') }} <bdi>{{ detail.texteCorrect }}</bdi></p>
+      }
+    </article>
+  }
+} @else {
+  <p>{{ traduction.traduire('RESULTS.EMPTY') }}</p>
+  <a routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+}

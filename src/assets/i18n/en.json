@@ -1,8 +1,12 @@
 {
   "NAV": {
+    "LANGUAGE": "Language",
     "HOME": "Home",
     "CATALOG": "Catalog",
-    "CREATE": "Create Quiz"
+    "CREATE": "Create Quiz",
+    "MAIN": "Main navigation",
+    "HISTORY": "History",
+    "DARK": "Dark mode"
   },
   "HOME": {
     "BADGE": "Interactive Quiz Platform",
@@ -24,6 +28,96 @@
     "DIFFICULTY_LABEL": "Difficulty",
     "ALL": "All",
     "EMPTY": "No quiz matches your filters.",
-    "RESET": "Reset filters"
+    "RESET": "Reset filters",
+    "LOADING": "Loading quizzes…",
+    "LOAD_ERROR": "Could not load the quizzes."
+  },
+  "DIFFICULTY": {
+    "Facile": "Easy",
+    "Moyen": "Medium",
+    "Difficile": "Hard"
+  },
+  "CARD": {
+    "QUESTIONS": "Questions: {nombre}",
+    "TIME": "{duree} sec per question",
+    "START": "Start quiz"
+  },
+  "CREATE": {
+    "TITLE": "Create a new quiz",
+    "SUBTITLE": "Enter the quiz details and add at least {minimum} questions with 4 choices each.",
+    "BACK": "Back to catalog",
+    "GENERAL": "Quiz details",
+    "QUIZ_TITLE": "Quiz title *",
+    "TITLE_PLACEHOLDER": "E.g. Angular fundamentals",
+    "TITLE_ERROR": "Enter a title with at least 3 characters.",
+    "CATEGORY": "Category *",
+    "CATEGORY_PLACEHOLDER": "E.g. Web development",
+    "CATEGORY_ERROR": "Enter a category.",
+    "DIFFICULTY": "Difficulty *",
+    "TIME": "Time per question (seconds) *",
+    "TIME_ERROR": "Enter a time between 5 and 120 seconds.",
+    "QUESTIONS": "Questions ({nombre}, minimum {minimum})",
+    "ADD_QUESTION": "+ Add a question",
+    "MIN_ERROR": "Complete at least {minimum} questions.",
+    "QUESTION": "Question {numero}",
+    "REMOVE": "Remove",
+    "PROMPT": "Question text *",
+    "PROMPT_PLACEHOLDER": "Enter the question…",
+    "PROMPT_ERROR": "Enter a question with at least 4 characters.",
+    "REQUIRED_CHOICE": "Choice {numero} *",
+    "CHOICE": "Choice {numero}",
+    "CHOICE_ERROR": "Enter a choice.",
+    "CORRECT_ANSWER": "Correct answer *",
+    "SAVE": "Save quiz"
+  },
+  "PLAY": {
+    "LOADING": "Loading quiz…",
+    "UNAVAILABLE": "This quiz is unavailable.",
+    "BACK": "Back to catalog",
+    "PSEUDO": "Nickname",
+    "PSEUDO_PLACEHOLDER": "Enter your nickname",
+    "START": "Start quiz",
+    "TIMER": "Time remaining",
+    "PROGRESS": "Question {current} of {total}",
+    "SCORE": "Score",
+    "VALIDATE": "Submit answer",
+    "NEXT": "Next question",
+    "SHOW_RESULTS": "View results",
+    "CORRECT": "Correct answer!",
+    "INCORRECT": "Incorrect answer.",
+    "TIMEOUT": "Time is up."
+  },
+  "RESULTS": {
+    "TITLE": "Quiz results: {quiz}",
+    "REPLAY": "Play again",
+    "BACK": "Back to catalog",
+    "REVIEW": "Answer review",
+    "YOUR_ANSWER": "Your answer",
+    "CORRECT_ANSWER": "Correct answer",
+    "UNANSWERED": "No answer",
+    "EMPTY": "No result to display.",
+    "ELAPSED": "Time taken",
+    "PERFECT": "Perfect score!",
+    "EXCELLENT": "Excellent result!",
+    "GOOD": "Good result!",
+    "RETRY": "Try again!",
+    "CORRECT": "Correct",
+    "INCORRECT": "Incorrect"
+  },
+  "HISTORY": {
+    "TITLE": "Game history",
+    "EMPTY": "No completed attempts yet.",
+    "CLEAR": "Clear history",
+    "CATALOG": "Back to catalog",
+    "QUIZ": "Quiz",
+    "SCORE": "Score",
+    "DATE": "Date"
+  },
+  "LEADERBOARD": {
+    "TITLE": "Local leaderboard",
+    "EMPTY": "No scores for this quiz yet.",
+    "PLAYER": "Player",
+    "SCORE": "Score",
+    "POSITION": "Rank"
   }
 }

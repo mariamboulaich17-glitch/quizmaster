@@ -1,46 +1,46 @@
 <section class="creer-quiz">
   <div class="creer-quiz__entete">
     <div>
-      <h1 class="creer-quiz__titre">Créer un nouveau quiz</h1>
+      <h1 class="creer-quiz__titre">{{ traduction.traduire('CREATE.TITLE') }}</h1>
       <p class="creer-quiz__sous-titre">
-        Renseignez les informations générales et ajoutez au moins {{ minQuestions }} questions avec 4 choix.
+        {{ traduction.traduire('CREATE.SUBTITLE', { minimum: minQuestions }) }}
       </p>
     </div>
-    <a class="creer-quiz__lien-retour" routerLink="/catalogue">Retour au catalogue</a>
+    <a class="creer-quiz__lien-retour" routerLink="/catalogue">{{ traduction.traduire('CREATE.BACK') }}</a>
   </div>
 
   <form class="creer-quiz__form" [formGroup]="form" (ngSubmit)="enregistrerQuiz()">
     <div class="creer-quiz__bloc">
-      <h2 class="creer-quiz__sous-titre-bloc">Informations générales</h2>
+      <h2 class="creer-quiz__sous-titre-bloc">{{ traduction.traduire('CREATE.GENERAL') }}</h2>
 
       <div class="creer-quiz__grille-infos">
         <div class="champ">
-          <label for="titre">Titre du quiz *</label>
-          <input id="titre" type="text" formControlName="titre" placeholder="Ex. Fondamentaux Angular" />
+          <label for="titre">{{ traduction.traduire('CREATE.QUIZ_TITLE') }}</label>
+          <input id="titre" type="text" formControlName="titre" [placeholder]="traduction.traduire('CREATE.TITLE_PLACEHOLDER')" />
           @if (soumis() && form.get('titre')?.invalid) {
-            <span class="erreur">Le titre est requis (3 caractères minimum).</span>
+            <span class="erreur">{{ traduction.traduire('CREATE.TITLE_ERROR') }}</span>
           }
         </div>
 
         <div class="champ">
-          <label for="categorie">Catégorie *</label>
-          <input id="categorie" type="text" formControlName="categorie" placeholder="Ex. Développement Web" />
+          <label for="categorie">{{ traduction.traduire('CREATE.CATEGORY') }}</label>
+          <input id="categorie" type="text" formControlName="categorie" [placeholder]="traduction.traduire('CREATE.CATEGORY_PLACEHOLDER')" />
           @if (soumis() && form.get('categorie')?.invalid) {
-            <span class="erreur">La catégorie est requise.</span>
+            <span class="erreur">{{ traduction.traduire('CREATE.CATEGORY_ERROR') }}</span>
           }
         </div>
 
         <div class="champ">
-          <label for="difficulte">Difficulté *</label>
+          <label for="difficulte">{{ traduction.traduire('CREATE.DIFFICULTY') }}</label>
           <select id="difficulte" formControlName="difficulte">
             @for (diff of difficultes; track diff) {
-              <option [value]="diff">{{ diff }}</option>
+              <option [value]="diff">{{ traduction.traduire('DIFFICULTY.' + diff) }}</option>
             }
           </select>
         </div>
 
         <div class="champ">
-        <label for="duree">Durée par question (secondes) *</label>
+        <label for="duree">{{ traduction.traduire('CREATE.TIME') }}</label>
         <input
             id="duree"
             type="number"
@@ -50,7 +50,7 @@
         />
         @if ((soumis() || form.get('dureeParQuestion')?.touched) && form.get('dureeParQuestion')?.invalid) {
             <span class="erreur">
-            La durée est obligatoire et doit être comprise entre 5 et 120 secondes.
+            {{ traduction.traduire('CREATE.TIME_ERROR') }}
             </span>
         }
         </div>        
@@ -60,68 +60,68 @@
     <div class="creer-quiz__bloc" formArrayName="questions">
       <div class="creer-quiz__questions-header">
         <h2 class="creer-quiz__sous-titre-bloc">
-          Questions ({{ questionsArray.length }} / {{ minQuestions }} minimum)
+          {{ traduction.traduire('CREATE.QUESTIONS', { nombre: questionsArray.length, minimum: minQuestions }) }}
         </h2>
         <button type="button" class="btn btn--secondaire" (click)="ajouterQuestion()">
-          + Ajouter une question
+          {{ traduction.traduire('CREATE.ADD_QUESTION') }}
         </button>
       </div>
 
       @if (soumis() && questionsArray.errors?.['minQuestions']) {
-        <p class="erreur">Il faut au moins {{ minQuestions }} questions complètes.</p>
+        <p class="erreur">{{ traduction.traduire('CREATE.MIN_ERROR', { minimum: minQuestions }) }}</p>
       }
 
       <div class="creer-quiz__liste-questions">
-        @for (qGroup of questionsArray.controls; track $index; let qIndex = $index) {
+        @for (qGroup of questionsArray.controls; track qGroup; let qIndex = $index) {
           <div class="question-card" [formGroupName]="qIndex">
             <div class="question-card__top">
-              <strong>Question {{ qIndex + 1 }}</strong>
+              <strong>{{ traduction.traduire('CREATE.QUESTION', { numero: qIndex + 1 }) }}</strong>
               @if (questionsArray.length > minQuestions) {
                 <button
                   type="button"
                   class="btn-supprimer"
                   (click)="supprimerQuestion(qIndex)"
                 >
-                  Supprimer
+                  {{ traduction.traduire('CREATE.REMOVE') }}
                 </button>
               }
             </div>
 
             <div class="champ">
-              <label [for]="'enonce-' + qIndex">Énoncé de la question *</label>
+              <label [for]="'enonce-' + qIndex">{{ traduction.traduire('CREATE.PROMPT') }}</label>
               <input
                 [id]="'enonce-' + qIndex"
                 type="text"
                 formControlName="enonce"
-                placeholder="Saisissez la question..."
+                [placeholder]="traduction.traduire('CREATE.PROMPT_PLACEHOLDER')"
               />
               @if (soumis() && qGroup.get('enonce')?.invalid) {
-                <span class="erreur">L'énoncé est requis (4 caractères minimum).</span>
+                <span class="erreur">{{ traduction.traduire('CREATE.PROMPT_ERROR') }}</span>
               }
             </div>
 
             <div class="question-card__options" formArrayName="options">
               @for (optCtrl of optionsArray(qIndex).controls; track $index; let oIndex = $index) {
                 <div class="champ">
-                  <label [for]="'opt-' + qIndex + '-' + oIndex">Choix {{ oIndex + 1 }} *</label>
+                  <label [for]="'opt-' + qIndex + '-' + oIndex">{{ traduction.traduire('CREATE.REQUIRED_CHOICE', { numero: oIndex + 1 }) }}</label>
                   <input
                     [id]="'opt-' + qIndex + '-' + oIndex"
                     type="text"
                     [formControlName]="oIndex"
-                    [placeholder]="'Option ' + (oIndex + 1)"
+                    [placeholder]="traduction.traduire('CREATE.CHOICE', { numero: oIndex + 1 })"
                   />
                   @if (soumis() && optCtrl.invalid) {
-                    <span class="erreur">Choix requis.</span>
+                    <span class="erreur">{{ traduction.traduire('CREATE.CHOICE_ERROR') }}</span>
                   }
                 </div>
               }
             </div>
 
             <div class="champ">
-              <label [for]="'bonne-' + qIndex">Bonne réponse *</label>
+              <label [for]="'bonne-' + qIndex">{{ traduction.traduire('CREATE.CORRECT_ANSWER') }}</label>
               <select [id]="'bonne-' + qIndex" formControlName="bonneReponseIndex">
                 @for (optCtrl of optionsArray(qIndex).controls; track $index; let oIndex = $index) {
-                  <option [value]="oIndex">Choix {{ oIndex + 1 }}</option>
+                  <option [ngValue]="oIndex">{{ traduction.traduire('CREATE.CHOICE', { numero: oIndex + 1 }) }}</option>
                 }
               </select>
             </div>
@@ -132,7 +132,7 @@
 
     <div class="creer-quiz__pied">
       <button type="submit" class="btn btn--primaire">
-        Enregistrer le quiz
+        {{ traduction.traduire('CREATE.SAVE') }}
       </button>
     </div>
   </form>

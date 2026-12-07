@@ -1,79 +1,81 @@
+import { DOCUMENT } from '@angular/common';
 import { HttpClient } from '@angular/common/http';
 import { computed, effect, inject, Injectable, signal } from '@angular/core';
-import { firstValueFrom } from 'rxjs';
+import { catchError, of } from 'rxjs';
 
 export type LangueCode = 'fr' | 'en' | 'ar';
+type Dictionnaire = Record<string, unknown>;
+type Parametres = Readonly<Record<string, string | number>>;
 
 const STORAGE_LANG_KEY = 'quizmaster_lang_v1';
 
-@Injectable({
-  providedIn: 'root'
-})
+@Injectable({ providedIn: 'root' })
 export class TranslationService {
   private readonly http = inject(HttpClient);
+  private readonly document = inject(DOCUMENT);
+  private readonly langueSelectionnee = signal<LangueCode>(this.lireLangueInitiale());
+  private readonly dictionnaire = signal<Dictionnaire>({});
 
-  readonly langue = signal<LangueCode>(this.lireLangueInitiale());
-  private readonly dictionnaire = signal<Record<string, unknown>>({});
-
-  readonly direction = computed<'rtl' | 'ltr'>(() =>
-    this.langue() === 'ar' ? 'rtl' : 'ltr'
-  );
+  readonly langue = this.langueSelectionnee.asReadonly();
+  readonly direction = computed(() => this.langue() === 'ar' ? 'rtl' : 'ltr');
 
   constructor() {
-    effect(() => {
+    effect((onCleanup) => {
       const code = this.langue();
-      const dir = this.direction();
+      this.document.documentElement.lang = code;
+      this.document.documentElement.dir = this.direction();
 
-      if (typeof document !== 'undefined') {
-        document.documentElement.lang = code;
-        document.documentElement.dir = dir;
-      }
-
-      if (typeof localStorage !== 'undefined') {
+      try {
         localStorage.setItem(STORAGE_LANG_KEY, code);
+      } catch {
+        // La langue active reste utilisable lorsque le stockage est inaccessible.
       }
 
-      void this.chargerLangue(code);
+      const chargement = this.chargerDictionnaire(code).pipe(
+        catchError(() => code === 'fr' ? of({}) : this.chargerDictionnaire('fr')),
+        catchError(() => of({})),
+      ).subscribe((dictionnaire) => this.dictionnaire.set(dictionnaire));
+
+      onCleanup(() => chargement.unsubscribe());
     });
   }
 
-  private lireLangueInitiale(): LangueCode {
-    if (typeof localStorage !== 'undefined') {
-      const sauvegardee = localStorage.getItem(STORAGE_LANG_KEY);
-      if (sauvegardee === 'fr' || sauvegardee === 'en' || sauvegardee === 'ar') {
-        return sauvegardee;
-      }
-    }
-    return 'fr';
-  }
-
   setLangue(code: LangueCode): void {
-    this.langue.set(code);
+    this.langueSelectionnee.set(code);
   }
 
-  async chargerLangue(code: LangueCode): Promise<void> {
-    try {
-      const data = await firstValueFrom(
-        this.http.get<Record<string, unknown>>(`assets/i18n/${code}.json`)
-      );
-      this.dictionnaire.set(data);
-    } catch {
-      this.dictionnaire.set({});
-    }
-  }
+  traduire(cle: string, parametres?: Parametres): string {
+    let texte: unknown = this.dictionnaire();
 
-  traduire(cle: string): string {
-    const parties = cle.split('.');
-    let courant: unknown = this.dictionnaire();
-
-    for (const partie of parties) {
-      if (courant && typeof courant === 'object' && partie in courant) {
-        courant = (courant as Record<string, unknown>)[partie];
-      } else {
+    for (const partie of cle.split('.')) {
+      if (!texte || typeof texte !== 'object' || !Object.hasOwn(texte, partie)) {
         return cle;
       }
+      texte = (texte as Dictionnaire)[partie];
     }
 
-    return typeof courant === 'string' ? courant : cle;
+    if (typeof texte !== 'string') {
+      return cle;
+    }
+
+    return parametres
+      ? texte.replace(/\{(\w+)\}/g, (jeton, nom: string) => String(parametres[nom] ?? jeton))
+      : texte;
+  }
+
+  private chargerDictionnaire(code: LangueCode) {
+    return this.http.get<Dictionnaire>(`assets/i18n/${code}.json`);
+  }
+
+  private lireLangueInitiale(): LangueCode {
+    try {
+      const code = localStorage.getItem(STORAGE_LANG_KEY);
+      if (code === 'fr' || code === 'en' || code === 'ar') {
+        return code;
+      }
+    } catch {
+      // Le français sert de langue par défaut.
+    }
+    return 'fr';
   }
 }

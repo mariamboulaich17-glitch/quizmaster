@@ -1,18 +1,35 @@
-<router-outlet />
 <header class="navbar">
   <div class="navbar__conteneur">
     <a class="navbar__logo" routerLink="/">QuizMaster</a>
 
-    <nav class="navbar__liens" aria-label="Navigation principale">
+    <nav class="navbar__liens" [attr.aria-label]="traduction.traduire('NAV.MAIN')">
       <a
         routerLink="/"
         routerLinkActive="actif"
         [routerLinkActiveOptions]="{ exact: true }"
       >
-        Accueil
+        {{ traduction.traduire('NAV.HOME') }}
       </a>
-      <a routerLink="/catalogue" routerLinkActive="actif">Catalogue</a>
-      <a routerLink="/creer-quiz" routerLinkActive="actif">Créer un quiz</a>
+      <a routerLink="/catalogue" routerLinkActive="actif">{{ traduction.traduire('NAV.CATALOG') }}</a>
+      <a routerLink="/creer-quiz" routerLinkActive="actif">{{ traduction.traduire('NAV.CREATE') }}</a>
+      <a routerLink="/historique" routerLinkActive="actif">{{ traduction.traduire('NAV.HISTORY') }}</a>
+      <label class="navbar__langue">
+        {{ traduction.traduire('NAV.LANGUAGE') }}
+        <select #menuLangue [value]="traduction.langue()" (change)="changerLangue(menuLangue.value)">
+          <option value="fr" lang="fr">Français</option>
+          <option value="en" lang="en">English</option>
+          <option value="ar" lang="ar">العربية</option>
+        </select>
+      </label>
+      <button
+        type="button"
+        class="navbar__theme"
+        data-theme-toggle
+        [attr.aria-pressed]="themeSombre()"
+        (click)="basculerTheme()"
+      >
+        <span aria-hidden="true">☾</span> {{ traduction.traduire('NAV.DARK') }}
+      </button>
     </nav>
   </div>
 </header>

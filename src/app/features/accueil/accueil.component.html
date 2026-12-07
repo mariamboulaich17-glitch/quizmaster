@@ -1,17 +1,17 @@
 <section class="accueil">
   <div class="accueil__hero">
-    <span class="accueil__badge">Plateforme de Quiz Interactive</span>
-    <h1 class="accueil__titre">Bienvenue sur <span>QuizMaster</span></h1>
+    <span class="accueil__badge">{{ traduction.traduire('HOME.BADGE') }}</span>
+    <h1 class="accueil__titre">{{ traduction.traduire('HOME.TITLE_PREFIX') }} <span>QuizMaster</span></h1>
     <p class="accueil__sous-titre">
-      Testez vos connaissances sur des quiz variés, suivez votre progression et créez vos propres questionnaires en quelques clics.
+      {{ traduction.traduire('HOME.SUBTITLE') }}
     </p>
 
     <div class="accueil__actions">
       <a class="accueil__btn accueil__btn--primaire" routerLink="/catalogue">
-        Explorer le catalogue
+        {{ traduction.traduire('HOME.CTA_CATALOG') }}
       </a>
       <a class="accueil__btn accueil__btn--secondaire" routerLink="/creer-quiz">
-        Créer un quiz
+        {{ traduction.traduire('HOME.CTA_CREATE') }}
       </a>
     </div>
   </div>
@@ -19,15 +19,15 @@
   <div class="accueil__stats">
     <div class="accueil__stat-card">
       <span class="accueil__stat-valeur">{{ nombreQuizzes() }}</span>
-      <span class="accueil__stat-label">Quiz disponibles</span>
+      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_QUIZZES') }}</span>
     </div>
     <div class="accueil__stat-card">
       <span class="accueil__stat-valeur">{{ totalQuestions() }}</span>
-      <span class="accueil__stat-label">Questions au total</span>
+      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_QUESTIONS') }}</span>
     </div>
     <div class="accueil__stat-card">
       <span class="accueil__stat-valeur">{{ categoriesCount() }}</span>
-      <span class="accueil__stat-label">Catégories</span>
+      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_CATEGORIES') }}</span>
     </div>
   </div>
 </section>

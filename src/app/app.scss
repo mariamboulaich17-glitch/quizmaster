@@ -1,6 +1,12 @@
+:host {
+  display: flex;
+  flex-direction: column;
+  min-block-size: 100vh;
+}
+
 .navbar {
-  background-color: #ffffff;
-  border-bottom: 1px solid #e2e8f0;
+  background-color: var(--surface);
+  border-block-end: 1px solid var(--border);
   position: sticky;
   top: 0;
   z-index: 10;
@@ -19,8 +25,44 @@
   &__logo {
     font-size: 1.2rem;
     font-weight: 800;
-    color: #2563eb;
+    color: var(--accent-text);
     text-decoration: none;
+  }
+
+  &__langue {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--text-muted);
+    font-size: 0.9rem;
+
+    select {
+      padding: 0.4rem 0.5rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--surface);
+      color: inherit;
+      font: inherit;
+    }
+  }
+
+  &__theme {
+    min-block-size: 2.25rem;
+    padding: 0.4rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    background-color: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.9rem;
+    cursor: pointer;
+
+    &:hover,
+    &[aria-pressed='true'] {
+      border-color: var(--accent);
+      background-color: var(--accent-soft);
+      color: var(--accent-text);
+    }
   }
 
   &__liens {
@@ -33,24 +75,25 @@
       border-radius: 8px;
       font-size: 0.9rem;
       font-weight: 600;
-      color: #334155;
+      color: var(--text-muted);
       text-decoration: none;
       transition: background-color 0.2s ease, color 0.2s ease;
 
       &:hover {
-        background-color: #f1f5f9;
-        color: #0f172a;
+        background-color: var(--surface-muted);
+        color: var(--text);
       }
 
       &.actif {
-        background-color: #eff6ff;
-        color: #2563eb;
+        background-color: var(--accent-soft);
+        color: var(--accent-text);
       }
     }
   }
 }
 
 .contenu-principal {
-  min-height: calc(100vh - 60px);
-  background-color: #f8fafc;
+  flex: 1;
+  min-inline-size: 0;
+  background-color: var(--surface-page);
 }

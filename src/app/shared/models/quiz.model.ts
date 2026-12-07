@@ -25,6 +25,9 @@ export interface ReponseUtilisateur {
   questionId: string;
   reponseSelectionneeId: string | null;
   estCorrecte: boolean;
+  enonce?: string;
+  texteChoisi?: string | null;
+  texteCorrect?: string;
 }
 
 export interface Resultat {
@@ -35,6 +38,7 @@ export interface Resultat {
   score: number;
   total: number;
   tauxReussite: number;
+  dureeUtilisee?: number;
   date: string;
   details: ReponseUtilisateur[];
 }

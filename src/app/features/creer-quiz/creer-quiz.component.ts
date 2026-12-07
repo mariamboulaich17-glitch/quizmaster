@@ -1,50 +1,69 @@
 import { Component, inject, signal } from '@angular/core';
-import { CommonModule } from '@angular/common';
 import {
   AbstractControl,
   FormArray,
   FormBuilder,
+  FormControl,
   FormGroup,
   ReactiveFormsModule,
   ValidationErrors,
-  Validators
+  ValidatorFn,
+  Validators,
 } from '@angular/forms';
 import { Router, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/services/quiz.service';
-import { Quiz } from '../../shared/models/quiz.model';
+import { TranslationService } from '../../core/services/translation.service';
+import { DifficulteQuiz, Quiz } from '../../shared/models/quiz.model';
 
 const MIN_QUESTIONS = 5;
 const NB_OPTIONS = 4;
 
-function minimumQuestionsValidator(min: number) {
-  return (control: AbstractControl): ValidationErrors | null => {
-    const arr = control as FormArray;
-    return arr && arr.length >= min ? null : { minQuestions: { required: min, actual: arr?.length ?? 0 } };
+type FormulaireQuestion = FormGroup<{
+  enonce: FormControl<string>;
+  options: FormArray<FormControl<string>>;
+  bonneReponseIndex: FormControl<number>;
+}>;
+
+function minimumQuestionsValidator(minimum: number): ValidatorFn {
+  return (control) => {
+    const nombre = control instanceof FormArray ? control.length : 0;
+    return nombre >= minimum ? null : { minQuestions: { required: minimum, actual: nombre } };
   };
+}
+
+function longueurMinimale(minimum: number): ValidatorFn {
+  return (control) => typeof control.value === 'string' && control.value.trim().length >= minimum
+    ? null
+    : { longueurMinimale: minimum };
+}
+
+function entier(control: AbstractControl): ValidationErrors | null {
+  return Number.isInteger(control.value) ? null : { entier: true };
 }
 
 @Component({
   selector: 'app-creer-quiz',
   standalone: true,
-  imports: [CommonModule, ReactiveFormsModule, RouterLink],
+  imports: [ReactiveFormsModule, RouterLink],
   templateUrl: './creer-quiz.component.html',
-  styleUrl: './creer-quiz.component.scss'
+  styleUrl: './creer-quiz.component.scss',
 })
 export class CreerQuizComponent {
-  private readonly fb = inject(FormBuilder);
+  readonly traduction = inject(TranslationService);
+  private readonly fb = inject(FormBuilder).nonNullable;
   private readonly quizService = inject(QuizService);
   private readonly router = inject(Router);
 
   readonly minQuestions = MIN_QUESTIONS;
-  readonly difficultes = ['Facile', 'Moyen', 'Difficile'] as const;
-  readonly soumis = signal<boolean>(false);
+  readonly difficultes: readonly DifficulteQuiz[] = ['Facile', 'Moyen', 'Difficile'];
+  readonly soumis = signal(false);
 
-  readonly form: FormGroup = this.fb.group({
-    titre: ['', [Validators.required, Validators.minLength(3)]],
-    categorie: ['', [Validators.required, Validators.minLength(2)]],
-    difficulte: ['Facile', [Validators.required]],
-    dureeParQuestion: [20, [Validators.required, Validators.min(5), Validators.max(120)]],
-    questions: this.fb.array([], [minimumQuestionsValidator(MIN_QUESTIONS)])
+  readonly form = this.fb.group({
+    titre: this.fb.control('', longueurMinimale(3)),
+    categorie: this.fb.control('', longueurMinimale(2)),
+    difficulte: this.fb.control<DifficulteQuiz>('Facile', Validators.required),
+    dureeParQuestion: this.fb.control(20, [entier, Validators.min(5), Validators.max(120)]),
+    questions: this.fb.array<FormulaireQuestion>([], minimumQuestionsValidator(MIN_QUESTIONS)),
   });
 
   constructor() {
@@ -53,23 +72,23 @@ export class CreerQuizComponent {
     }
   }
 
-  get questionsArray(): FormArray<FormGroup> {
-    return this.form.get('questions') as FormArray<FormGroup>;
+  get questionsArray(): FormArray<FormulaireQuestion> {
+    return this.form.controls.questions;
   }
 
-  optionsArray(questionIndex: number): FormArray {
-    return this.questionsArray.at(questionIndex).get('options') as FormArray;
+  optionsArray(index: number): FormArray<FormControl<string>> {
+    return this.questionsArray.at(index).controls.options;
   }
 
-  private creerQuestionGroup(): FormGroup {
-    const optionsControls = Array.from({ length: NB_OPTIONS }, () =>
-      this.fb.control('', [Validators.required])
+  private creerQuestionGroup(): FormulaireQuestion {
+    const options = Array.from({ length: NB_OPTIONS }, () =>
+      this.fb.control('', longueurMinimale(1))
     );
 
     return this.fb.group({
-      enonce: ['', [Validators.required, Validators.minLength(4)]],
-      options: this.fb.array(optionsControls),
-      bonneReponseIndex: [0, [Validators.required, Validators.min(0), Validators.max(NB_OPTIONS - 1)]]
+      enonce: this.fb.control('', longueurMinimale(4)),
+      options: this.fb.array(options),
+      bonneReponseIndex: this.fb.control(0, [entier, Validators.min(0), Validators.max(NB_OPTIONS - 1)]),
     });
   }
 
@@ -91,26 +110,26 @@ export class CreerQuizComponent {
       return;
     }
 
-    const valeur = this.form.value;
-    const nouveauQuiz = {
-      id: `quiz-${Date.now()}`,
-      titre: String(valeur.titre).trim(),
-      categorie: String(valeur.categorie).trim(),
-      difficulte: valeur.difficulte,
-      dureeParQuestion: Number(valeur.dureeParQuestion),
-      questions: (valeur.questions as Array<{
-        enonce: string;
-        options: string[];
-        bonneReponseIndex: number;
-      }>).map((q, idx) => ({
-        id: `q-${Date.now()}-${idx + 1}`,
-        enonce: q.enonce.trim(),
-        options: q.options.map((opt) => opt.trim()),
-        bonneReponseIndex: Number(q.bonneReponseIndex)
-      }))
-    } as unknown as Quiz;
+    const { titre, categorie, difficulte, dureeParQuestion, questions } = this.form.getRawValue();
+    const instant = Date.now();
+    const nouveauQuiz: Quiz = {
+      id: `quiz-${instant}`,
+      titre: titre.trim(),
+      categorie: categorie.trim(),
+      difficulte,
+      dureeParQuestion,
+      questions: questions.map(({ enonce, options, bonneReponseIndex }, index) => ({
+        id: `q-${instant}-${index + 1}`,
+        enonce: enonce.trim(),
+        choix: options.map((option, position) => ({
+          id: `choix-${position + 1}`,
+          texte: option.trim(),
+        })),
+        bonneReponseId: `choix-${bonneReponseIndex + 1}`,
+      })),
+    };
 
     this.quizService.ajouterQuiz(nouveauQuiz);
-    this.router.navigate(['/catalogue']);
+    void this.router.navigate(['/catalogue']);
   }
 }

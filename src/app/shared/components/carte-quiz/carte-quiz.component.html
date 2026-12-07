@@ -7,17 +7,17 @@
       [class.carte-quiz__difficulte--moyen]="quiz().difficulte === 'Moyen'"
       [class.carte-quiz__difficulte--difficile]="quiz().difficulte === 'Difficile'"
     >
-      {{ quiz().difficulte }}
+      {{ traduction.traduire('DIFFICULTY.' + quiz().difficulte) }}
     </span>
   </div>
 
   <h3 class="carte-quiz__titre">{{ quiz().titre }}</h3>
 
   <p class="carte-quiz__infos">
-    <span>{{ quiz().questions.length }} questions</span>
+    <span>{{ traduction.traduire('CARD.QUESTIONS', { nombre: quiz().questions.length }) }}</span>
     @if (quiz().dureeParQuestion) {
       <span class="carte-quiz__separateur">•</span>
-      <span>{{ quiz().dureeParQuestion }}s / question</span>
+      <span>{{ traduction.traduire('CARD.TIME', { duree: quiz().dureeParQuestion }) }}</span>
     }
   </p>
 
@@ -27,7 +27,7 @@
       [routerLink]="['/quiz', quiz().id]"
       (click)="onDemarrer()"
     >
-      Commencer le quiz
+      {{ traduction.traduire('CARD.START') }}
     </a>
   </div>
 </article>

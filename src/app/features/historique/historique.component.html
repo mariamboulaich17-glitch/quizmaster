@@ -1,0 +1,37 @@
+<section class="historique" aria-labelledby="titre-historique">
+  <div class="historique__entete">
+    <h1 id="titre-historique">{{ traduction.traduire('HISTORY.TITLE') }}</h1>
+    @if (parties.historique().length > 0) {
+      <button type="button" class="historique__effacer" (click)="parties.effacerHistorique()">
+        {{ traduction.traduire('HISTORY.CLEAR') }}
+      </button>
+    }
+  </div>
+
+  @if (parties.historique().length > 0) {
+    <table class="historique__tableau" aria-labelledby="titre-historique">
+      <thead>
+        <tr>
+          <th scope="col">{{ traduction.traduire('HISTORY.QUIZ') }}</th>
+          <th scope="col">{{ traduction.traduire('HISTORY.SCORE') }}</th>
+          <th scope="col">{{ traduction.traduire('HISTORY.DATE') }}</th>
+        </tr>
+      </thead>
+      <tbody>
+        @for (partie of parties.historique(); track partie.id) {
+          <tr>
+            <td><bdi>{{ partie.quizTitre }}</bdi></td>
+            <td><bdi dir="ltr">{{ partie.score }} / {{ partie.total }}</bdi></td>
+            <td><time [attr.datetime]="partie.date">{{ afficherDate(partie.date) }}</time></td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  } @else {
+    <p class="historique__vide" role="status">{{ traduction.traduire('HISTORY.EMPTY') }}</p>
+  }
+
+  <a class="historique__retour" routerLink="/catalogue">
+    {{ traduction.traduire('HISTORY.CATALOG') }}
+  </a>
+</section>

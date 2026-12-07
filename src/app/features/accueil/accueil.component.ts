@@ -1,4 +1,5 @@
 import { Component, computed, inject } from '@angular/core';
+import { TranslationService } from '../../core/services/translation.service';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/services/quiz.service';
 
@@ -11,6 +12,7 @@ import { QuizService } from '../../core/services/quiz.service';
   styleUrl: './accueil.component.scss'
 })
 export class AccueilComponent {
+  readonly traduction = inject(TranslationService);
   private readonly quizService = inject(QuizService);
 
   readonly nombreQuizzes = computed(() => this.quizService.quizzes().length);

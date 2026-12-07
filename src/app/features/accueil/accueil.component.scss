@@ -7,11 +7,11 @@
   gap: 2rem;
 
   &__hero {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 16px;
     padding: 1.5rem 1.25rem;
-    box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+    box-shadow: var(--shadow);
     display: flex;
     flex-direction: column;
     gap: 1rem;
@@ -21,8 +21,8 @@
     align-self: flex-start;
     font-size: 0.78rem;
     font-weight: 700;
-    color: #2563eb;
-    background-color: #eff6ff;
+    color: var(--accent-text);
+    background-color: var(--accent-soft);
     padding: 0.3rem 0.75rem;
     border-radius: 999px;
   }
@@ -31,10 +31,10 @@
     margin: 0;
     font-size: 1.75rem;
     line-height: 1.2;
-    color: #0f172a;
+    color: var(--text);
 
     span {
-      color: #2563eb;
+      color: var(--accent-text);
     }
   }
 
@@ -42,7 +42,7 @@
     margin: 0;
     font-size: 1rem;
     line-height: 1.55;
-    color: #475569;
+    color: var(--text-muted);
   }
 
   &__actions {
@@ -64,34 +64,34 @@
     transition: background-color 0.2s ease, transform 0.15s ease;
 
     &--primaire {
-      background-color: #2563eb;
-      color: #ffffff;
+      background-color: var(--accent);
+      color: var(--on-accent);
 
       &:hover {
-        background-color: #1d4ed8;
+        background-color: color-mix(in srgb, var(--accent) 85%, var(--text));
       }
     }
 
     &--secondaire {
-      background-color: #f1f5f9;
-      color: #0f172a;
-      border: 1px solid #cbd5e1;
+      background-color: var(--surface-muted);
+      color: var(--text);
+      border: 1px solid var(--border);
 
       &:hover {
-        background-color: #e2e8f0;
+        background-color: color-mix(in srgb, var(--surface-muted) 72%, var(--border));
       }
     }
   }
 
   &__stats {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 1rem;
   }
 
   &__stat-card {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 12px;
     padding: 1.15rem;
     display: flex;
@@ -104,12 +104,12 @@
   &__stat-valeur {
     font-size: 1.6rem;
     font-weight: 800;
-    color: #0f172a;
+    color: var(--text);
   }
 
   &__stat-label {
     font-size: 0.875rem;
-    color: #64748b;
+    color: var(--text-muted);
   }
 }
 
@@ -130,7 +130,7 @@
     }
 
     &__stats {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 }

@@ -1,4 +1,5 @@
 import { Component, computed, inject, signal } from '@angular/core';
+import { TranslationService } from '../../core/services/translation.service';
 import { RouterLink } from '@angular/router';
 import { QuizService } from '../../core/services/quiz.service';
 import { CarteQuizComponent } from '../../shared/components/carte-quiz/carte-quiz.component';
@@ -11,6 +12,7 @@ import { CarteQuizComponent } from '../../shared/components/carte-quiz/carte-qui
   styleUrl: './catalogue.component.scss'
 })
 export class CatalogueComponent {
+  readonly traduction = inject(TranslationService);
   private readonly quizService = inject(QuizService);
 
   readonly recherche = signal<string>('');

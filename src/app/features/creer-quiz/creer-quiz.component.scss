@@ -15,18 +15,18 @@
   &__titre {
     margin: 0;
     font-size: 1.65rem;
-    color: #0f172a;
+    color: var(--text);
   }
 
   &__sous-titre {
     margin: 0.35rem 0 0;
-    color: #475569;
+    color: var(--text-muted);
     font-size: 0.95rem;
   }
 
   &__lien-retour {
     align-self: flex-start;
-    color: #2563eb;
+    color: var(--accent-text);
     font-weight: 600;
     text-decoration: none;
     font-size: 0.9rem;
@@ -43,8 +43,8 @@
   }
 
   &__bloc {
-    background: #ffffff;
-    border: 1px solid #e2e8f0;
+    background: var(--surface);
+    border: 1px solid var(--border);
     border-radius: 14px;
     padding: 1.15rem;
     display: flex;
@@ -55,12 +55,12 @@
   &__sous-titre-bloc {
     margin: 0;
     font-size: 1.15rem;
-    color: #0f172a;
+    color: var(--text);
   }
 
   &__grille-infos {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.9rem;
   }
 
@@ -85,10 +85,10 @@
 }
 
 .question-card {
-  border: 1px solid #cbd5e1;
+  border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1rem;
-  background-color: #f8fafc;
+  background-color: var(--surface-page);
   display: flex;
   flex-direction: column;
   gap: 0.85rem;
@@ -97,12 +97,12 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    color: #0f172a;
+    color: var(--text);
   }
 
   &__options {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0.75rem;
   }
 }
@@ -115,21 +115,21 @@
   label {
     font-size: 0.84rem;
     font-weight: 600;
-    color: #334155;
+    color: var(--text-muted);
   }
 
   input,
   select {
     padding: 0.55rem 0.75rem;
     border-radius: 8px;
-    border: 1px solid #cbd5e1;
+    border: 1px solid var(--border);
     font-size: 0.92rem;
-    background-color: #ffffff;
-    color: #0f172a;
+    background-color: var(--surface);
+    color: var(--text);
     min-width: 0;
 
     &:focus {
-      outline: 2px solid #2563eb;
+      outline: 2px solid var(--focus);
       outline-offset: 1px;
     }
   }
@@ -137,7 +137,7 @@
 
 .erreur {
   font-size: 0.8rem;
-  color: #dc2626;
+  color: var(--danger);
   font-weight: 500;
 }
 
@@ -153,29 +153,29 @@
   cursor: pointer;
 
   &--primaire {
-    background-color: #2563eb;
-    color: #ffffff;
+    background-color: var(--accent);
+    color: var(--on-accent);
 
     &:hover {
-      background-color: #1d4ed8;
+      background-color: color-mix(in srgb, var(--accent) 85%, var(--text));
     }
   }
 
   &--secondaire {
-    background-color: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #bfdbfe;
+    background-color: var(--accent-soft);
+    color: var(--accent-text);
+    border: 1px solid var(--border);
 
     &:hover {
-      background-color: #dbeafe;
+      background-color: color-mix(in srgb, var(--accent-soft) 80%, var(--accent));
     }
   }
 }
 
 .btn-supprimer {
   background: transparent;
-  border: 1px solid #fca5a5;
-  color: #dc2626;
+  border: 1px solid color-mix(in srgb, var(--danger) 45%, var(--border));
+  color: var(--danger);
   border-radius: 7px;
   padding: 0.3rem 0.65rem;
   font-size: 0.8rem;
@@ -183,7 +183,7 @@
   cursor: pointer;
 
   &:hover {
-    background-color: #fef2f2;
+    background-color: var(--danger-bg);
   }
 }
 
@@ -199,7 +199,7 @@
 
     &__grille-infos,
     .question-card__options {
-      grid-template-columns: repeat(2, 1fr);
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 }

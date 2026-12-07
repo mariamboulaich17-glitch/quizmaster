@@ -1,65 +1,65 @@
 <section class="catalogue">
   <div class="catalogue__entete">
     <div>
-      <h1 class="catalogue__titre">Catalogue des Quiz</h1>
+      <h1 class="catalogue__titre">{{ traduction.traduire('CATALOG.TITLE') }}</h1>
       <p class="catalogue__sous-titre">
-        Choisissez un quiz par thème ou niveau de difficulté pour démarrer.
+        {{ traduction.traduire('CATALOG.SUBTITLE') }}
       </p>
     </div>
 
     <a class="catalogue__btn-creer" routerLink="/creer-quiz">
-      + Créer un quiz
+      {{ traduction.traduire('CATALOG.CREATE_BTN') }}
     </a>
   </div>
 
   <div class="catalogue__filtres">
     <div class="catalogue__champ">
-      <label for="recherche-quiz">Recherche</label>
+      <label for="recherche-quiz">{{ traduction.traduire('CATALOG.SEARCH_LABEL') }}</label>
       <input
         id="recherche-quiz"
         type="text"
-        placeholder="Rechercher un quiz..."
+        [placeholder]="traduction.traduire('CATALOG.SEARCH_PLACEHOLDER')"
         [value]="recherche()"
         (input)="recherche.set($any($event.target).value)"
       />
     </div>
 
     <div class="catalogue__champ">
-      <label for="filtre-categorie">Catégorie</label>
+      <label for="filtre-categorie">{{ traduction.traduire('CATALOG.CATEGORY_LABEL') }}</label>
       <select
         id="filtre-categorie"
         [value]="categorieSelectionnee()"
         (change)="categorieSelectionnee.set($any($event.target).value)"
       >
         @for (cat of categories(); track cat) {
-          <option [value]="cat">{{ cat }}</option>
+          <option [value]="cat">{{ cat === 'Toutes' ? traduction.traduire('CATALOG.ALL') : cat }}</option>
         }
       </select>
     </div>
 
     <div class="catalogue__champ">
-      <label for="filtre-difficulte">Difficulté</label>
+      <label for="filtre-difficulte">{{ traduction.traduire('CATALOG.DIFFICULTY_LABEL') }}</label>
       <select
         id="filtre-difficulte"
         [value]="difficulteSelectionnee()"
         (change)="difficulteSelectionnee.set($any($event.target).value)"
       >
         @for (diff of difficultes; track diff) {
-          <option [value]="diff">{{ diff }}</option>
+          <option [value]="diff">{{ diff === 'Toutes' ? traduction.traduire('CATALOG.ALL') : traduction.traduire('DIFFICULTY.' + diff) }}</option>
         }
       </select>
     </div>
   </div>
 
   @if (chargement()) {
-    <p class="catalogue__etat">Chargement des quiz...</p>
+    <p class="catalogue__etat">{{ traduction.traduire('CATALOG.LOADING') }}</p>
   } @else if (erreur()) {
-    <p class="catalogue__etat catalogue__etat--erreur">{{ erreur() }}</p>
+    <p class="catalogue__etat catalogue__etat--erreur">{{ traduction.traduire('CATALOG.LOAD_ERROR') }}</p>
   } @else if (quizzesFiltres().length === 0) {
     <div class="catalogue__vide">
-      <p>Aucun quiz ne correspond à vos critères.</p>
+      <p>{{ traduction.traduire('CATALOG.EMPTY') }}</p>
       <button type="button" class="catalogue__btn-reset" (click)="reinitialiserFiltres()">
-        Réinitialiser les filtres
+        {{ traduction.traduire('CATALOG.RESET') }}
       </button>
     </div>
   } @else {

@@ -1,15 +1,26 @@
 import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Quiz } from '../../shared/models/quiz.model';
+import { Subscription } from 'rxjs';
+import { Question, Quiz } from '../../shared/models/quiz.model';
 
 const STORAGE_KEY = 'quizmaster_quizzes_v1';
 const JSON_URL = 'assets/quiz.json';
+
+interface AncienneQuestion {
+  id: string;
+  enonce: string;
+  options: string[];
+  bonneReponseIndex: number;
+}
+
+type QuizStocke = Omit<Quiz, 'questions'> & { questions: (Question | AncienneQuestion)[] };
 
 @Injectable({
   providedIn: 'root'
 })
 export class QuizService {
   private readonly http = inject(HttpClient);
+  private requeteParDefaut?: Subscription;
 
   private readonly _quizzes = signal<Quiz[]>([]);
   private readonly _chargement = signal<boolean>(true);
@@ -32,18 +43,7 @@ export class QuizService {
       return;
     }
 
-    this.http.get<Quiz[]>(JSON_URL).subscribe({
-      next: (donnees) => {
-        const liste = Array.isArray(donnees) ? donnees : [];
-        this._quizzes.set(liste);
-        this.ecrireLocalStorage(liste);
-        this._chargement.set(false);
-      },
-      error: () => {
-        this._erreur.set('Impossible de charger les quiz initiaux.');
-        this._chargement.set(false);
-      }
-    });
+    this.chargerQuizzesParDefaut('Impossible de charger les quiz initiaux.');
   }
 
   getQuizById(id: string): Quiz | undefined {
@@ -53,23 +53,38 @@ export class QuizService {
   ajouterQuiz(nouveauQuiz: Quiz): void {
     const miseAJour = [...this._quizzes(), nouveauQuiz];
     this._quizzes.set(miseAJour);
+    this._erreur.set(null);
+    this._chargement.set(false);
     this.ecrireLocalStorage(miseAJour);
   }
 
   reinitialiserQuizzesParDefaut(): void {
-    localStorage.removeItem(STORAGE_KEY);
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {
+      // La réinitialisation reste utilisable dans la session.
+    }
+    this.chargerQuizzesParDefaut('Erreur lors de la réinitialisation des quiz.');
+  }
+
+  private chargerQuizzesParDefaut(messageErreur: string): void {
+    this.requeteParDefaut?.unsubscribe();
+    const idsAvantDemande = new Set(this._quizzes().map(quiz => quiz.id));
     this._chargement.set(true);
     this._erreur.set(null);
 
-    this.http.get<Quiz[]>(JSON_URL).subscribe({
+    this.requeteParDefaut = this.http.get<Quiz[]>(JSON_URL).subscribe({
       next: (donnees) => {
-        const liste = Array.isArray(donnees) ? donnees : [];
+        const ajoutes = this._quizzes().filter(quiz => !idsAvantDemande.has(quiz.id));
+        const idsAjoutes = new Set(ajoutes.map(quiz => quiz.id));
+        const parDefaut = Array.isArray(donnees) ? donnees : [];
+        const liste = [...parDefaut.filter(quiz => !idsAjoutes.has(quiz.id)), ...ajoutes];
         this._quizzes.set(liste);
         this.ecrireLocalStorage(liste);
         this._chargement.set(false);
       },
       error: () => {
-        this._erreur.set('Erreur lors de la réinitialisation des quiz.');
+        this._erreur.set(this._quizzes().length ? null : messageErreur);
         this._chargement.set(false);
       }
     });
@@ -81,8 +96,34 @@ export class QuizService {
       if (!brut) {
         return null;
       }
-      const parsed = JSON.parse(brut);
-      return Array.isArray(parsed) ? (parsed as Quiz[]) : null;
+      const donnees: unknown = JSON.parse(brut);
+      if (!Array.isArray(donnees)) {
+        return null;
+      }
+
+      let migration = false;
+      const quizNormalises = (donnees as QuizStocke[]).map(quiz => ({
+        ...quiz,
+        questions: quiz.questions.map(question => {
+          if ('choix' in question) {
+            return question;
+          }
+
+          migration = true;
+          const choix = question.options.map((texte, index) => ({ id: `r-${index + 1}`, texte }));
+          return {
+            id: question.id,
+            enonce: question.enonce,
+            choix,
+            bonneReponseId: choix[question.bonneReponseIndex]?.id ?? '',
+          };
+        }),
+      }));
+
+      if (migration) {
+        this.ecrireLocalStorage(quizNormalises);
+      }
+      return quizNormalises;
     } catch {
       return null;
     }

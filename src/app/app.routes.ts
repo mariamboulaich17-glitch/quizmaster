@@ -1,11 +1,30 @@
 import { Routes } from '@angular/router';
-import { AccueilComponent } from './features/accueil/accueil.component';
-import { CatalogueComponent } from './features/catalogue/catalogue.component';
-import { CreerQuizComponent } from './features/creer-quiz/creer-quiz.component';
 
 export const routes: Routes = [
-  { path: '', component: AccueilComponent },
-  { path: 'catalogue', component: CatalogueComponent },
-  { path: 'creer-quiz', component: CreerQuizComponent },
-  { path: '**', redirectTo: '' }
+  {
+    path: '',
+    pathMatch: 'full',
+    loadComponent: () => import('./features/accueil/accueil.component').then(m => m.AccueilComponent),
+  },
+  {
+    path: 'catalogue',
+    loadComponent: () => import('./features/catalogue/catalogue.component').then(m => m.CatalogueComponent),
+  },
+  {
+    path: 'creer-quiz',
+    loadComponent: () => import('./features/creer-quiz/creer-quiz.component').then(m => m.CreerQuizComponent),
+  },
+  {
+    path: 'quiz/:id',
+    loadComponent: () => import('./features/passage-quiz/passage-quiz.component').then(m => m.PassageQuizComponent),
+  },
+  {
+    path: 'resultats',
+    loadComponent: () => import('./features/resultats/resultats.component').then(m => m.ResultatsComponent),
+  },
+  {
+    path: 'historique',
+    loadComponent: () => import('./features/historique/historique.component').then(m => m.HistoriqueComponent),
+  },
+  { path: '**', redirectTo: '' },
 ];

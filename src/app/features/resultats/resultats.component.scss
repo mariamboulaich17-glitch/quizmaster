@@ -1,0 +1,43 @@
+:host {
+  display: block;
+  max-inline-size: 40rem;
+  margin-inline: auto;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.carte {
+  text-align: center;
+  padding: 1.5rem;
+  border-radius: 14px;
+  background: var(--accent-soft);
+  color: var(--text);
+}
+
+.score { font-size: clamp(2rem, 10vw, 3rem); font-weight: 800; }
+.pct { font-size: 1.4rem; color: var(--danger); }
+.pct.bon { color: var(--success); }
+.actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-block-start: 1rem; }
+
+.btn {
+  padding: .6rem 1.2rem;
+  border: 2px solid var(--accent);
+  border-radius: 10px;
+  background: var(--accent);
+  color: var(--on-accent);
+  text-decoration: none;
+}
+
+.btn.secondaire { background: var(--surface); color: var(--accent-text); }
+
+.detail {
+  margin-block: .6rem;
+  padding: .8rem 1rem;
+  border-inline-start: 5px solid var(--danger);
+  background: var(--danger-bg);
+  border-radius: 8px;
+}
+
+.detail.juste { border-color: var(--success); background: var(--success-bg); }
+.detail h3 { margin-block: 0 .5rem; }
+.detail p { margin-block: .4rem 0; }
