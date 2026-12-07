@@ -3,7 +3,7 @@
 } @else if (quiz(); as actif) {
   <header class="entete">
     <h1>{{ actif.titre }}</h1>
-    @if (pseudo()) {
+    @if (pseudo() && !fenetreQuittee()) {
       <div class="chrono" [class.urgence]="timer.urgence()">
         {{ traduction.traduire('PLAY.TIMER') }} <bdi>{{ timer.formate() }}</bdi>
       </div>
@@ -14,6 +14,7 @@
     <p>{{ traduction.traduire('PLAY.UNAVAILABLE') }}</p>
     <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
   } @else if (!pseudo()) {
+    <p>{{ traduction.traduire('PLAY.STAY_ON_QUIZ') }}</p>
     <form class="demarrage" (submit)="demarrer($event)">
       <label for="pseudo">{{ traduction.traduire('PLAY.PSEUDO') }}</label>
       <input
@@ -32,7 +33,14 @@
         {{ traduction.traduire('PLAY.START') }}
       </button>
     </form>
+  } @else if (fenetreQuittee()) {
+    <p class="quiz-en-pause" role="status">{{ traduction.traduire('PLAY.RETURN_TO_QUIZ') }}</p>
   } @else if (question(); as courante) {
+    @if (passageAutomatique()) {
+      <p class="quiz-question-suivante" role="status">
+        {{ traduction.traduire('PLAY.AUTO_ADVANCE') }}
+      </p>
+    }
     <app-barre-progression
       [courant]="index() + 1"
       [total]="total()"

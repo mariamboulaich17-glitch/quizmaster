@@ -1,4 +1,4 @@
-import { Component, computed, inject, signal } from '@angular/core';
+import { Component, DOCUMENT, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { ActivatedRoute, Router, RouterLink } from '@angular/router';
 import { PartiesService } from '../../core/services/parties.service';
@@ -16,10 +16,16 @@ const DUREE_PAR_DEFAUT = 20;
   standalone: true,
   imports: [BarreProgressionComponent, ClassementComponent, RouterLink],
   providers: [TimerService],
+  host: {
+    '(window:blur)': 'quitterFenetre()',
+    '(window:focus)': 'reprendreFenetre()',
+    '(document:visibilitychange)': 'actualiserVisibilite()',
+  },
   templateUrl: './passage-quiz.component.html',
   styleUrl: './passage-quiz.component.scss',
 })
 export class PassageQuizComponent {
+  private readonly document = inject(DOCUMENT);
   private readonly router = inject(Router);
   private readonly quizService = inject(QuizService);
   private readonly parties = inject(PartiesService);
@@ -36,6 +42,8 @@ export class PassageQuizComponent {
   protected readonly pseudo = signal('');
   protected readonly index = signal(0);
   protected readonly selection = signal<string | null>(null);
+  protected readonly fenetreQuittee = signal(false);
+  protected readonly passageAutomatique = signal(false);
   protected readonly quiz = computed(() => {
     const id = this.quizId();
     return id === null ? undefined : this.quizService.getQuizById(id);
@@ -58,6 +66,8 @@ export class PassageQuizComponent {
       this.pseudo.set('');
       this.index.set(0);
       this.selection.set(null);
+      this.fenetreQuittee.set(false);
+      this.passageAutomatique.set(false);
       this.reponses.set([]);
       this.dureeUtilisee = 0;
       this.termine = false;
@@ -88,7 +98,7 @@ export class PassageQuizComponent {
     }
   }
 
-  protected suivant(): void {
+  protected suivant(automatique = false): void {
     if (!this.reponse() || this.termine) {
       return;
     }
@@ -99,6 +109,39 @@ export class PassageQuizComponent {
 
     this.index.update(index => index + 1);
     this.selection.set(null);
+    this.passageAutomatique.set(automatique);
+    if (!this.fenetreQuittee()) {
+      this.demarrerChrono();
+    }
+  }
+
+  protected actualiserVisibilite(): void {
+    if (this.document.hidden) {
+      this.quitterFenetre();
+    } else {
+      this.reprendreFenetre();
+    }
+  }
+
+  protected quitterFenetre(): void {
+    // Un même départ peut déclencher à la fois blur et visibilitychange.
+    if (this.fenetreQuittee() || !this.pseudo() || !this.question() || this.termine) {
+      return;
+    }
+
+    this.fenetreQuittee.set(true);
+    if (!this.reponse()) {
+      this.enregistrerReponse(null);
+    }
+    this.suivant(true);
+  }
+
+  protected reprendreFenetre(): void {
+    if (!this.fenetreQuittee() || this.document.hidden || !this.document.hasFocus() || this.termine) {
+      return;
+    }
+
+    this.fenetreQuittee.set(false);
     this.demarrerChrono();
   }
 

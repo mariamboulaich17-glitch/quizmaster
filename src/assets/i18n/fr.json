@@ -85,7 +85,10 @@
     "SHOW_RESULTS": "Voir les résultats",
     "CORRECT": "Bonne réponse !",
     "INCORRECT": "Réponse incorrecte.",
-    "TIMEOUT": "Temps écoulé."
+    "TIMEOUT": "Temps écoulé.",
+    "STAY_ON_QUIZ": "Changer d’onglet ou de fenêtre fait passer à la question suivante.",
+    "RETURN_TO_QUIZ": "Revenez sur cette fenêtre pour voir la question suivante.",
+    "AUTO_ADVANCE": "Vous avez quitté la fenêtre du quiz. Vous êtes passé à la question suivante."
   },
   "RESULTS": {
     "TITLE": "Résultats du quiz : {quiz}",

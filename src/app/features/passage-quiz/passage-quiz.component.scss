@@ -19,6 +19,13 @@
 .chrono { font-weight: 700; font-variant-numeric: tabular-nums; }
 .chrono.urgence { color: var(--danger); }
 .score { margin-block-start: .75rem; }
+.quiz-en-pause,
+.quiz-question-suivante {
+  padding: .75rem 1rem;
+  border-radius: 8px;
+  background: var(--accent-soft);
+  color: var(--accent-text);
+}
 .enonce { margin: 1.25rem 0 .75rem; }
 
 .demarrage,
