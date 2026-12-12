@@ -32,6 +32,7 @@
       <button type="submit" class="primaire" [disabled]="!pseudoSaisi().trim()">
         {{ traduction.traduire('PLAY.START') }}
       </button>
+      <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
     </form>
   } @else if (fenetreQuittee()) {
     <p class="quiz-en-pause" role="status">{{ traduction.traduire('PLAY.RETURN_TO_QUIZ') }}</p>

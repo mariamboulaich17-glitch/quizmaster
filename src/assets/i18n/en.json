@@ -9,6 +9,9 @@
     "DARK": "Dark mode"
   },
   "HOME": {
+    "HEADLINE": "One question, four choices. Your move.",
+    "TRY": "Try a question from",
+    "ANOTHER": "Another question",
     "BADGE": "Interactive Quiz Platform",
     "TITLE_PREFIX": "Welcome to",
     "SUBTITLE": "Test your knowledge across varied quizzes, track your progress, and create your own quizzes in a few clicks.",
@@ -40,9 +43,12 @@
   "CARD": {
     "QUESTIONS": "Questions: {nombre}",
     "TIME": "{duree} sec per question",
-    "START": "Start quiz"
+    "START": "Start quiz",
+    "COPY": "Copy ID",
+    "COPIED": "ID copied"
   },
   "CREATE": {
+    "READY": "Completed questions: {nombre} / {total}",
     "TITLE": "Create a new quiz",
     "SUBTITLE": "Enter the quiz details and add at least {minimum} questions with 4 choices each.",
     "BACK": "Back to catalog",
@@ -68,7 +74,9 @@
     "CHOICE": "Choice {numero}",
     "CHOICE_ERROR": "Enter a choice.",
     "CORRECT_ANSWER": "Correct answer *",
-    "SAVE": "Save quiz"
+    "SAVE": "Save quiz",
+    "EXPLANATION": "Explanation *",
+    "EXPLANATION_ERROR": "An explanation is required (at least 4 characters)."
   },
   "PLAY": {
     "LOADING": "Loading quiz…",
@@ -122,5 +130,19 @@
     "PLAYER": "Player",
     "SCORE": "Score",
     "POSITION": "Rank"
+  },
+  "ROLE": {
+    "LOGIN": "Teacher area",
+    "LOGOUT": "Leave teacher area",
+    "CODE": "Teacher code",
+    "SUBMIT": "Sign in",
+    "ERROR": "Wrong code."
+  },
+  "TYPE": {
+    "LABEL": "Assessment type",
+    "test": "Test",
+    "examen": "Exam",
+    "HELP_test": "Practice: explanation shown during the test.",
+    "HELP_examen": "Assessment: explanations shown after the exam."
   }
 }

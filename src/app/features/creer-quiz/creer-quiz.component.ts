@@ -13,7 +13,8 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/services/quiz.service';
 import { TranslationService } from '../../core/services/translation.service';
-import { DifficulteQuiz, Quiz } from '../../shared/models/quiz.model';
+import { genererCode } from '../../shared/models/code-quiz';
+import { DifficulteQuiz, Quiz, TypeEvaluation } from '../../shared/models/quiz.model';
 
 const MIN_QUESTIONS = 5;
 const NB_OPTIONS = 4;
@@ -22,6 +23,7 @@ type FormulaireQuestion = FormGroup<{
   enonce: FormControl<string>;
   options: FormArray<FormControl<string>>;
   bonneReponseIndex: FormControl<number>;
+  explication: FormControl<string>;
 }>;
 
 function minimumQuestionsValidator(minimum: number): ValidatorFn {
@@ -59,6 +61,7 @@ export class CreerQuizComponent {
   readonly soumis = signal(false);
 
   readonly form = this.fb.group({
+    type: this.fb.control<TypeEvaluation>('test', Validators.required),
     titre: this.fb.control('', longueurMinimale(3)),
     categorie: this.fb.control('', longueurMinimale(2)),
     difficulte: this.fb.control<DifficulteQuiz>('Facile', Validators.required),
@@ -88,8 +91,13 @@ export class CreerQuizComponent {
     return this.fb.group({
       enonce: this.fb.control('', longueurMinimale(4)),
       options: this.fb.array(options),
+      explication: this.fb.control('', longueurMinimale(4)),
       bonneReponseIndex: this.fb.control(0, [entier, Validators.min(0), Validators.max(NB_OPTIONS - 1)]),
     });
+  }
+
+  questionsPretes(): number {
+    return this.questionsArray.controls.filter((question) => question.valid).length;
   }
 
   ajouterQuestion(): void {
@@ -110,15 +118,17 @@ export class CreerQuizComponent {
       return;
     }
 
-    const { titre, categorie, difficulte, dureeParQuestion, questions } = this.form.getRawValue();
+    const { type, titre, categorie, difficulte, dureeParQuestion, questions } = this.form.getRawValue();
     const instant = Date.now();
     const nouveauQuiz: Quiz = {
       id: `quiz-${instant}`,
       titre: titre.trim(),
       categorie: categorie.trim(),
       difficulte,
+      type,
+      code: genererCode(type, new Set(this.quizService.quizzes().map((quiz) => quiz.code))),
       dureeParQuestion,
-      questions: questions.map(({ enonce, options, bonneReponseIndex }, index) => ({
+      questions: questions.map(({ enonce, options, bonneReponseIndex, explication }, index) => ({
         id: `q-${instant}-${index + 1}`,
         enonce: enonce.trim(),
         choix: options.map((option, position) => ({
@@ -126,6 +136,7 @@ export class CreerQuizComponent {
           texte: option.trim(),
         })),
         bonneReponseId: `choix-${bonneReponseIndex + 1}`,
+        explication: explication.trim(),
       })),
     };
 

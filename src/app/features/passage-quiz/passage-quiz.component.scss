@@ -16,8 +16,8 @@
 }
 
 .entete h1 { margin: 0; }
-.chrono { font-weight: 700; font-variant-numeric: tabular-nums; }
-.chrono.urgence { color: var(--danger); }
+.chrono { padding: .4rem .9rem; border-radius: 999px; background: var(--ink); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.chrono.urgence { background: var(--highlight); color: #1d1a4e; }
 .score { margin-block-start: .75rem; }
 .quiz-en-pause,
 .quiz-question-suivante {
@@ -26,13 +26,15 @@
   background: var(--accent-soft);
   color: var(--accent-text);
 }
-.enonce { margin: 1.25rem 0 .75rem; }
+.enonce { margin: 1.25rem 0 1rem; font-size: clamp(1.4rem, 4vw, 1.9rem); }
 
 .demarrage,
 .options {
   display: grid;
   gap: .6rem;
 }
+
+.options { counter-reset: choix; }
 
 .demarrage {
   margin-block: 1rem;
@@ -50,7 +52,24 @@
   font: inherit;
 }
 
+.option::before {
+  content: counter(choix, upper-alpha);
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2rem;
+  block-size: 2rem;
+  border-radius: .55rem;
+  background: var(--surface-muted);
+  color: var(--text);
+  font-weight: 700;
+}
+
 .option {
+  counter-increment: choix;
+  display: flex;
+  align-items: center;
+  gap: .85rem;
   text-align: start;
   padding: .75rem 1rem;
   border: 2px solid var(--border);

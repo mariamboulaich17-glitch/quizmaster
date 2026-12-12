@@ -9,6 +9,9 @@
     "DARK": "Mode sombre"
   },
   "HOME": {
+    "HEADLINE": "Une question, quatre choix. À vous de jouer.",
+    "TRY": "Essayez une question du quiz",
+    "ANOTHER": "Autre question",
     "BADGE": "Plateforme de quiz interactifs",
     "TITLE_PREFIX": "Bienvenue sur",
     "SUBTITLE": "Testez vos connaissances sur des quiz variés, suivez votre progression et créez vos propres questionnaires en quelques clics.",
@@ -40,9 +43,12 @@
   "CARD": {
     "QUESTIONS": "Questions : {nombre}",
     "TIME": "{duree} s par question",
-    "START": "Commencer le quiz"
+    "START": "Commencer le quiz",
+    "COPY": "Copier l’ID",
+    "COPIED": "ID copié"
   },
   "CREATE": {
+    "READY": "Questions complètes : {nombre} / {total}",
     "TITLE": "Créer un nouveau quiz",
     "SUBTITLE": "Renseignez les informations générales et ajoutez au moins {minimum} questions avec 4 choix.",
     "BACK": "Retour au catalogue",
@@ -68,7 +74,9 @@
     "CHOICE": "Choix {numero}",
     "CHOICE_ERROR": "Choix requis.",
     "CORRECT_ANSWER": "Bonne réponse *",
-    "SAVE": "Enregistrer le quiz"
+    "SAVE": "Enregistrer le quiz",
+    "EXPLANATION": "Explication / justification *",
+    "EXPLANATION_ERROR": "L’explication est requise (4 caractères minimum)."
   },
   "PLAY": {
     "LOADING": "Chargement du quiz…",
@@ -122,5 +130,19 @@
     "PLAYER": "Joueur",
     "SCORE": "Score",
     "POSITION": "Rang"
+  },
+  "ROLE": {
+    "LOGIN": "Espace professeur",
+    "LOGOUT": "Quitter l’espace professeur",
+    "CODE": "Code professeur",
+    "SUBMIT": "Se connecter",
+    "ERROR": "Code incorrect."
+  },
+  "TYPE": {
+    "LABEL": "Type d’évaluation",
+    "test": "Test",
+    "examen": "Examen",
+    "HELP_test": "Entraînement : explication pendant le test.",
+    "HELP_examen": "Évaluation : explications après l’examen."
   }
 }

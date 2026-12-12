@@ -23,6 +23,9 @@
     table-layout: fixed;
     border-collapse: collapse;
     background: var(--surface);
+    border-radius: 1.1rem;
+    overflow: hidden;
+    box-shadow: var(--shadow);
   }
 
   th,

@@ -1,33 +1,67 @@
 <section class="accueil">
-  <div class="accueil__hero">
-    <span class="accueil__badge">{{ traduction.traduire('HOME.BADGE') }}</span>
-    <h1 class="accueil__titre">{{ traduction.traduire('HOME.TITLE_PREFIX') }} <span>QuizMaster</span></h1>
-    <p class="accueil__sous-titre">
-      {{ traduction.traduire('HOME.SUBTITLE') }}
-    </p>
+  <div class="accueil__intro">
+    <h1 class="accueil__titre">{{ traduction.traduire('HOME.HEADLINE') }}</h1>
+    <p class="accueil__sous-titre">{{ traduction.traduire('HOME.SUBTITLE') }}</p>
 
     <div class="accueil__actions">
       <a class="accueil__btn accueil__btn--primaire" routerLink="/catalogue">
         {{ traduction.traduire('HOME.CTA_CATALOG') }}
       </a>
-      <a class="accueil__btn accueil__btn--secondaire" routerLink="/creer-quiz">
+      @if (role.estProfesseur()) {
+      <a class="accueil__btn" routerLink="/creer-quiz">
         {{ traduction.traduire('HOME.CTA_CREATE') }}
       </a>
+      }
     </div>
+
+    <dl class="accueil__stats">
+      <div>
+        <dt>{{ traduction.traduire('HOME.STAT_QUIZZES') }}</dt>
+        <dd>{{ nombreQuizzes() }}</dd>
+      </div>
+      <div>
+        <dt>{{ traduction.traduire('HOME.STAT_QUESTIONS') }}</dt>
+        <dd>{{ totalQuestions() }}</dd>
+      </div>
+      <div>
+        <dt>{{ traduction.traduire('HOME.STAT_CATEGORIES') }}</dt>
+        <dd>{{ categoriesCount() }}</dd>
+      </div>
+    </dl>
   </div>
 
-  <div class="accueil__stats">
-    <div class="accueil__stat-card">
-      <span class="accueil__stat-valeur">{{ nombreQuizzes() }}</span>
-      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_QUIZZES') }}</span>
+  @if (essai(); as courant) {
+    <div class="essai">
+      <p class="essai__source">
+        {{ traduction.traduire('HOME.TRY') }} <bdi>{{ courant.quiz }}</bdi>
+      </p>
+      <h2 class="essai__enonce" dir="auto">{{ courant.question.enonce }}</h2>
+
+      <div class="essai__choix">
+        @for (choix of courant.question.choix; track choix.id) {
+          <button
+            type="button"
+            dir="auto"
+            [class.juste]="reponse() && choix.id === courant.question.bonneReponseId"
+            [class.faux]="reponse() === choix.id && choix.id !== courant.question.bonneReponseId"
+            [disabled]="!!reponse()"
+            (click)="reponse.set(choix.id)"
+          >
+            {{ choix.texte }}
+          </button>
+        }
+      </div>
+
+      <div class="essai__pied">
+        <p role="status">
+          @if (reponse()) {
+            {{ traduction.traduire(reponse() === courant.question.bonneReponseId ? 'PLAY.CORRECT' : 'PLAY.INCORRECT') }}
+          }
+        </p>
+        <button type="button" class="essai__suivant" (click)="autreQuestion()">
+          {{ traduction.traduire('HOME.ANOTHER') }}
+        </button>
+      </div>
     </div>
-    <div class="accueil__stat-card">
-      <span class="accueil__stat-valeur">{{ totalQuestions() }}</span>
-      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_QUESTIONS') }}</span>
-    </div>
-    <div class="accueil__stat-card">
-      <span class="accueil__stat-valeur">{{ categoriesCount() }}</span>
-      <span class="accueil__stat-label">{{ traduction.traduire('HOME.STAT_CATEGORIES') }}</span>
-    </div>
-  </div>
+  }
 </section>

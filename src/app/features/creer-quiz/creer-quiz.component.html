@@ -13,6 +13,17 @@
     <div class="creer-quiz__bloc">
       <h2 class="creer-quiz__sous-titre-bloc">{{ traduction.traduire('CREATE.GENERAL') }}</h2>
 
+      <fieldset class="types">
+        <legend>{{ traduction.traduire('TYPE.LABEL') }}</legend>
+        @for (type of ['test', 'examen']; track type) {
+          <label>
+            <input type="radio" formControlName="type" [value]="type" />
+            <strong>{{ traduction.traduire('TYPE.' + type) }}</strong>
+            <span>{{ traduction.traduire('TYPE.HELP_' + type) }}</span>
+          </label>
+        }
+      </fieldset>
+
       <div class="creer-quiz__grille-infos">
         <div class="champ">
           <label for="titre">{{ traduction.traduire('CREATE.QUIZ_TITLE') }}</label>
@@ -125,12 +136,24 @@
                 }
               </select>
             </div>
+
+            <div class="champ">
+              <label [for]="'explication-' + qIndex">{{ traduction.traduire('CREATE.EXPLANATION') }}</label>
+              <textarea [id]="'explication-' + qIndex" rows="2" formControlName="explication"></textarea>
+              @if (soumis() && qGroup.get('explication')?.invalid) {
+                <span class="erreur">{{ traduction.traduire('CREATE.EXPLANATION_ERROR') }}</span>
+              }
+            </div>
           </div>
         }
       </div>
     </div>
 
     <div class="creer-quiz__pied">
+      <div class="creer-quiz__avancement">
+        <span>{{ traduction.traduire('CREATE.READY', { nombre: questionsPretes(), total: questionsArray.length }) }}</span>
+        <progress [value]="questionsPretes()" [max]="questionsArray.length" aria-hidden="true"></progress>
+      </div>
       <button type="submit" class="btn btn--primaire">
         {{ traduction.traduire('CREATE.SAVE') }}
       </button>

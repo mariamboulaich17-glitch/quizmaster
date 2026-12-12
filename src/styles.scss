@@ -1,58 +1,95 @@
+@use '@fontsource-variable/bricolage-grotesque';
+@use '@fontsource-variable/figtree';
+@use '@fontsource-variable/cairo';
+
 :root {
   color-scheme: light;
-  --surface: #fff;
-  --surface-page: #f8fafc;
-  --surface-muted: #f1f5f9;
-  --text: #0f172a;
-  --text-muted: #475569;
-  --border: #cbd5e1;
-  --accent: #2563eb;
-  --on-accent: #fff;
-  --accent-soft: #eff6ff;
-  --accent-text: #1d4ed8;
-  --danger: #b91c1c;
-  --danger-bg: #fef2f2;
-  --success: #166534;
-  --success-bg: #dcfce7;
-  --warning: #854d0e;
-  --warning-bg: #fef9c3;
-  --focus: #2563eb;
-  --shadow: 0 2px 8px rgb(15 23 42 / 8%);
+  --surface: #ffffff;
+  --surface-page: #f3f4fb;
+  --surface-muted: #e9ebf7;
+  --text: #17153b;
+  --text-muted: #54527a;
+  --border: #d5d7ea;
+  --accent: #4b3fe4;
+  --on-accent: #ffffff;
+  --accent-soft: #eceafd;
+  --accent-text: #3a2fc4;
+  --ink: #1d1a4e;
+  --highlight: #ffc53d;
+  --danger: #b4233f;
+  --danger-bg: #fdecef;
+  --success: #0b6b4f;
+  --success-bg: #ddf6ec;
+  --warning: #7a4b00;
+  --warning-bg: #fff1cc;
+  --focus: #4b3fe4;
+  --shadow: 0 18px 40px -24px rgb(29 26 78 / 35%);
+  --font-body: 'Figtree Variable', 'Cairo Variable', system-ui, sans-serif;
+  --font-display: 'Bricolage Grotesque Variable', 'Cairo Variable', system-ui, sans-serif;
 }
 
 :root[data-theme='dark'] {
   color-scheme: dark;
-  --surface: #192639;
-  --surface-page: #101827;
-  --surface-muted: #233249;
-  --text: #f1f5f9;
-  --text-muted: #bdccdf;
-  --border: #64758d;
-  --accent: #9ac7ff;
-  --on-accent: #101827;
-  --accent-soft: #213b60;
-  --accent-text: #a9ceff;
-  --danger: #ffb4b4;
-  --danger-bg: #3e242d;
-  --success: #91e4ac;
-  --success-bg: #17362f;
-  --warning: #ffe095;
-  --warning-bg: #413523;
-  --focus: #a9ceff;
-  --shadow: 0 2px 8px rgb(0 0 0 / 35%);
+  --surface: #1b1940;
+  --surface-page: #100f29;
+  --surface-muted: #262354;
+  --text: #f1f0ff;
+  --text-muted: #b9b6e0;
+  --border: #3d3a74;
+  --accent: #a9a1ff;
+  --on-accent: #14123a;
+  --accent-soft: #2d2968;
+  --accent-text: #bdb7ff;
+  --ink: #262258;
+  --danger: #ffb1bf;
+  --danger-bg: #45203a;
+  --success: #8ee6c2;
+  --success-bg: #12403a;
+  --warning: #ffdc8a;
+  --warning-bg: #463620;
+  --focus: #ffc53d;
+  --shadow: 0 18px 40px -24px rgb(0 0 0 / 70%);
+}
+
+:root:lang(ar) {
+  --font-body: 'Cairo Variable', system-ui, sans-serif;
+  --font-display: 'Cairo Variable', system-ui, sans-serif;
 }
 
 body {
   margin: 0;
-  background-color: var(--surface-page);
+  background: var(--surface-page);
   color: var(--text);
+  font-family: var(--font-body);
+  line-height: 1.5;
 }
 
-a {
-  color: var(--accent-text);
+h1, h2, h3 {
+  font-family: var(--font-display);
+  line-height: 1.15;
+  text-wrap: balance;
 }
+
+button, input, select, textarea { font: inherit; }
+a { color: var(--accent-text); }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
+  outline: 3px solid var(--focus);
   outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation: none !important;
+    transition: none !important;
+  }
 }

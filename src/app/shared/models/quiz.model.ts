@@ -1,5 +1,7 @@
 export type DifficulteQuiz = 'Facile' | 'Moyen' | 'Difficile';
 
+export type TypeEvaluation = 'test' | 'examen';
+
 export interface Reponse {
   id: string;
   texte: string;
@@ -10,6 +12,7 @@ export interface Question {
   enonce: string;
   choix: Reponse[]; // 4 choix par question
   bonneReponseId: string;
+  explication?: string; // à afficher pendant le test ou après l'examen
 }
 
 export interface Quiz {
@@ -17,6 +20,8 @@ export interface Quiz {
   titre: string;
   categorie: string;
   difficulte: DifficulteQuiz;
+  type: TypeEvaluation;
+  code: string; // identifiant à partager, ex. TEST-2026-7K3Q
   dureeParQuestion: number; // en secondes, optionnel si valeur par défaut dans le timer
   questions: Question[]; // minimum 5 questions
 }

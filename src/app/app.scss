@@ -5,95 +5,125 @@
 }
 
 .navbar {
-  background-color: var(--surface);
-  border-block-end: 1px solid var(--border);
   position: sticky;
-  top: 0;
+  inset-block-start: 0;
   z-index: 10;
+  background: color-mix(in srgb, var(--surface) 88%, transparent);
+  backdrop-filter: blur(12px);
+  border-block-end: 1px solid var(--border);
 
   &__conteneur {
     max-width: 1120px;
     margin: 0 auto;
-    padding: 0.75rem 1rem;
+    padding: 0.7rem 1rem;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 0.75rem;
+    gap: 0.6rem 1.5rem;
   }
 
   &__logo {
-    font-size: 1.2rem;
-    font-weight: 800;
-    color: var(--accent-text);
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    font: 800 1.25rem var(--font-display);
+    color: var(--text);
     text-decoration: none;
   }
 
-  &__langue {
-    display: flex;
-    align-items: center;
-    gap: 0.5rem;
-    color: var(--text-muted);
-    font-size: 0.9rem;
-
-    select {
-      padding: 0.4rem 0.5rem;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      background: var(--surface);
-      color: inherit;
-      font: inherit;
-    }
-  }
-
-  &__theme {
-    min-block-size: 2.25rem;
-    padding: 0.4rem 0.65rem;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    background-color: var(--surface);
-    color: var(--text);
-    font: inherit;
-    font-size: 0.9rem;
-    cursor: pointer;
-
-    &:hover,
-    &[aria-pressed='true'] {
-      border-color: var(--accent);
-      background-color: var(--accent-soft);
-      color: var(--accent-text);
-    }
+  &__marque {
+    display: grid;
+    place-items: center;
+    inline-size: 2rem;
+    block-size: 2rem;
+    border-radius: 0.6rem 0.6rem 0.15rem;
+    background: var(--accent);
+    color: var(--on-accent);
   }
 
   &__liens {
+    order: 3;
+    inline-size: 100%;
     display: flex;
-    flex-wrap: wrap;
-    gap: 0.5rem;
+    gap: 0.25rem;
+    overflow-x: auto;
 
     a {
-      padding: 0.45rem 0.75rem;
-      border-radius: 8px;
-      font-size: 0.9rem;
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      white-space: nowrap;
       font-weight: 600;
+      font-size: 0.94rem;
       color: var(--text-muted);
       text-decoration: none;
-      transition: background-color 0.2s ease, color 0.2s ease;
 
-      &:hover {
-        background-color: var(--surface-muted);
-        color: var(--text);
-      }
-
-      &.actif {
-        background-color: var(--accent-soft);
-        color: var(--accent-text);
-      }
+      &:hover { background: var(--surface-muted); color: var(--text); }
+      &.actif { background: var(--ink); color: #fff; }
     }
+  }
+
+  &__outils {
+    display: flex;
+    gap: 0.5rem;
+    margin-inline-start: auto;
+  }
+
+  &__langue select,
+  &__theme {
+    block-size: 2.4rem;
+    border: 1px solid var(--border);
+    border-radius: 0.7rem;
+    background: var(--surface);
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  &__langue select { padding-inline: 0.6rem; }
+  &__theme { min-inline-size: 2.4rem; }
+
+  &__role,
+  &__connexion button {
+    block-size: 2.4rem;
+    padding-inline: 0.8rem;
+    border: 0;
+    border-radius: 0.7rem;
+    background: var(--accent-soft);
+    color: var(--accent-text);
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  &__connexion {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 0.6rem;
+    max-width: 1120px;
+    margin: 0 auto;
+    padding: 0 1rem 0.7rem;
+
+    input {
+      block-size: 2.2rem;
+      padding-inline: 0.7rem;
+      border: 1px solid var(--border);
+      border-radius: 0.7rem;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    span { color: var(--danger); font-weight: 600; }
+  }
+}
+
+@media (min-width: 860px) {
+  .navbar__liens {
+    order: 0;
+    inline-size: auto;
   }
 }
 
 .contenu-principal {
   flex: 1;
   min-inline-size: 0;
-  background-color: var(--surface-page);
 }

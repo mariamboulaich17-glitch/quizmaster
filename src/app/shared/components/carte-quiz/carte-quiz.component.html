@@ -11,6 +11,10 @@
     </span>
   </div>
 
+  <span class="carte-quiz__type" [class.carte-quiz__type--examen]="quiz().type === 'examen'">
+    {{ traduction.traduire('TYPE.' + quiz().type) }}
+  </span>
+
   <h3 class="carte-quiz__titre">{{ quiz().titre }}</h3>
 
   <p class="carte-quiz__infos">
@@ -20,6 +24,13 @@
       <span>{{ traduction.traduire('CARD.TIME', { duree: quiz().dureeParQuestion }) }}</span>
     }
   </p>
+
+  <div class="carte-quiz__code">
+    <code dir="ltr">{{ quiz().code }}</code>
+    <button type="button" (click)="copierCode()">
+      {{ traduction.traduire(copie() ? 'CARD.COPIED' : 'CARD.COPY') }}
+    </button>
+  </div>
 
   <div class="carte-quiz__actions">
     <a

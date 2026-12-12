@@ -4,6 +4,7 @@
     "titre": "Fondamentaux du Web & HTML/CSS",
     "categorie": "Développement Web",
     "difficulte": "Facile",
+    "type": "test",
     "dureeParQuestion": 20,
     "questions": [
       {
@@ -15,7 +16,8 @@
           { "id": "c", "texte": "<title>" },
           { "id": "d", "texte": "<main>" }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "<h1> est le titre de plus haut niveau ; <title> ne s'affiche que dans l'onglet."
       },
       {
         "id": "q2",
@@ -26,7 +28,8 @@
           { "id": "c", "texte": "display: flex" },
           { "id": "d", "texte": "align-items: flex" }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "display: flex transforme l'élément en conteneur flexible."
       },
       {
         "id": "q3",
@@ -37,7 +40,8 @@
           { "id": "c", "texte": "mandatory" },
           { "id": "d", "texte": "checked" }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "L'attribut required empêche l'envoi du formulaire si le champ est vide."
       },
       {
         "id": "q4",
@@ -48,7 +52,8 @@
           { "id": "c", "texte": "vw" },
           { "id": "d", "texte": "pt" }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "vw représente 1 % de la largeur de la fenêtre."
       },
       {
         "id": "q5",
@@ -59,7 +64,8 @@
           { "id": "c", "texte": "301" },
           { "id": "d", "texte": "200" }
         ],
-        "bonneReponseId": "d"
+        "bonneReponseId": "d",
+        "explication": "200 (OK) indique que la requête a réussi."
       }
     ]
   },
@@ -68,6 +74,7 @@
     "titre": "Angular Moderne & TypeScript",
     "categorie": "Frontend",
     "difficulte": "Moyen",
+    "type": "test",
     "dureeParQuestion": 25,
     "questions": [
       {
@@ -79,7 +86,8 @@
           { "id": "c", "texte": "computed()" },
           { "id": "d", "texte": "inject()" }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "signal() crée une valeur modifiable ; computed() est en lecture seule."
       },
       {
         "id": "q2",
@@ -90,7 +98,8 @@
           { "id": "c", "texte": "$if" },
           { "id": "d", "texte": "*if" }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "@if fait partie du contrôle de flux intégré aux templates Angular."
       },
       {
         "id": "q3",
@@ -101,7 +110,8 @@
           { "id": "c", "texte": "À envoyer un formulaire sans validation" },
           { "id": "d", "texte": "À remplacer le routeur Angular" }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "FormArray gère un nombre variable de contrôles ou de groupes."
       },
       {
         "id": "q4",
@@ -112,7 +122,8 @@
           { "id": "c", "texte": "module interface" },
           { "id": "d", "texte": "declare type" }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "export rend l'interface importable depuis un autre fichier."
       },
       {
         "id": "q5",
@@ -123,7 +134,8 @@
           { "id": "c", "texte": "track" },
           { "id": "d", "texte": "bind" }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "track identifie chaque élément pour éviter de recréer le DOM."
       }
     ]
   },
@@ -132,6 +144,7 @@
     "titre": "Logique, Données & Architecture",
     "categorie": "Informatique",
     "difficulte": "Difficile",
+    "type": "examen",
     "dureeParQuestion": 30,
     "questions": [
       {
@@ -143,7 +156,8 @@
           { "id": "c", "texte": "O(1)" },
           { "id": "d", "texte": "O(n log n)" }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "La clé donne directement l'emplacement, en moyenne en temps constant."
       },
       {
         "id": "q2",
@@ -154,7 +168,8 @@
           { "id": "c", "texte": "Object.toJSON()" },
           { "id": "d", "texte": "String.fromJSON()" }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "localStorage ne stocke que du texte : JSON.stringify() fait la conversion."
       },
       {
         "id": "q3",
@@ -165,7 +180,8 @@
           { "id": "c", "texte": "Sauvegarder automatiquement dans une base SQL" },
           { "id": "d", "texte": "Désactiver le CSS sur mobile" }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "Le code d'une page n'est téléchargé que lorsqu'on la visite."
       },
       {
         "id": "q4",
@@ -176,7 +192,8 @@
           { "id": "c", "texte": "Lorsque les signaux dont elle dépend changent" },
           { "id": "d", "texte": "Uniquement lors d'un clic droit" }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "computed() est recalculé à la lecture après un changement d'une dépendance."
       },
       {
         "id": "q5",
@@ -187,7 +204,8 @@
           { "id": "c", "texte": "640 px" },
           { "id": "d", "texte": "1024 px" }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "320 px correspond aux plus petits téléphones encore courants."
       }
     ]
   }

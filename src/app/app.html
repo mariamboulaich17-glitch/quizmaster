@@ -1,6 +1,7 @@
+@if (!enEvaluation()) {
 <header class="navbar">
   <div class="navbar__conteneur">
-    <a class="navbar__logo" routerLink="/">QuizMaster</a>
+    <a class="navbar__logo" routerLink="/"><span class="navbar__marque" aria-hidden="true">Q</span>QuizMaster</a>
 
     <nav class="navbar__liens" [attr.aria-label]="traduction.traduire('NAV.MAIN')">
       <a
@@ -11,10 +12,23 @@
         {{ traduction.traduire('NAV.HOME') }}
       </a>
       <a routerLink="/catalogue" routerLinkActive="actif">{{ traduction.traduire('NAV.CATALOG') }}</a>
-      <a routerLink="/creer-quiz" routerLinkActive="actif">{{ traduction.traduire('NAV.CREATE') }}</a>
+      @if (role.estProfesseur()) {
+        <a routerLink="/creer-quiz" routerLinkActive="actif">{{ traduction.traduire('NAV.CREATE') }}</a>
+      }
       <a routerLink="/historique" routerLinkActive="actif">{{ traduction.traduire('NAV.HISTORY') }}</a>
+    </nav>
+
+    <div class="navbar__outils">
+      <button
+        type="button"
+        class="navbar__role"
+        [attr.aria-expanded]="role.estProfesseur() ? null : role.connexionDemandee()"
+        (click)="role.estProfesseur() ? deconnecter() : role.connexionDemandee.set(!role.connexionDemandee())"
+      >
+        {{ traduction.traduire(role.estProfesseur() ? 'ROLE.LOGOUT' : 'ROLE.LOGIN') }}
+      </button>
       <label class="navbar__langue">
-        {{ traduction.traduire('NAV.LANGUAGE') }}
+        <span class="sr-only">{{ traduction.traduire('NAV.LANGUAGE') }}</span>
         <select #menuLangue [value]="traduction.langue()" (change)="changerLangue(menuLangue.value)">
           <option value="fr" lang="fr">Français</option>
           <option value="en" lang="en">English</option>
@@ -28,11 +42,23 @@
         [attr.aria-pressed]="themeSombre()"
         (click)="basculerTheme()"
       >
-        <span aria-hidden="true">☾</span> {{ traduction.traduire('NAV.DARK') }}
+        <span aria-hidden="true">{{ themeSombre() ? '☀' : '☾' }}</span>
+        <span class="sr-only">{{ traduction.traduire('NAV.DARK') }}</span>
       </button>
-    </nav>
+    </div>
   </div>
+  @if (role.connexionDemandee() && !role.estProfesseur()) {
+    <form class="navbar__connexion" (submit)="connecter($event, champCode.value)">
+      <label for="code-prof">{{ traduction.traduire('ROLE.CODE') }}</label>
+      <input #champCode id="code-prof" type="password" autocomplete="off" required />
+      <button type="submit">{{ traduction.traduire('ROLE.SUBMIT') }}</button>
+      @if (codeRefuse()) {
+        <span role="alert">{{ traduction.traduire('ROLE.ERROR') }}</span>
+      }
+    </form>
+  }
 </header>
+}
 
 <main class="contenu-principal">
   <router-outlet />

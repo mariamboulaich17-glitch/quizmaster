@@ -2,6 +2,7 @@ import { Injectable, inject, signal } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Subscription } from 'rxjs';
 import { Question, Quiz } from '../../shared/models/quiz.model';
+import { completerQuiz } from '../../shared/models/code-quiz';
 
 const STORAGE_KEY = 'quizmaster_quizzes_v1';
 const JSON_URL = 'assets/quiz.json';
@@ -77,7 +78,7 @@ export class QuizService {
       next: (donnees) => {
         const ajoutes = this._quizzes().filter(quiz => !idsAvantDemande.has(quiz.id));
         const idsAjoutes = new Set(ajoutes.map(quiz => quiz.id));
-        const parDefaut = Array.isArray(donnees) ? donnees : [];
+        const parDefaut = Array.isArray(donnees) ? donnees.map(completerQuiz) : [];
         const liste = [...parDefaut.filter(quiz => !idsAjoutes.has(quiz.id)), ...ajoutes];
         this._quizzes.set(liste);
         this.ecrireLocalStorage(liste);
@@ -123,7 +124,7 @@ export class QuizService {
       if (migration) {
         this.ecrireLocalStorage(quizNormalises);
       }
-      return quizNormalises;
+      return (quizNormalises as Quiz[]).map(completerQuiz);
     } catch {
       return null;
     }

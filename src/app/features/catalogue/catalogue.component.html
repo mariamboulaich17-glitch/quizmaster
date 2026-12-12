@@ -7,12 +7,23 @@
       </p>
     </div>
 
+    @if (role.estProfesseur()) {
     <a class="catalogue__btn-creer" routerLink="/creer-quiz">
       {{ traduction.traduire('CATALOG.CREATE_BTN') }}
     </a>
+    }
   </div>
 
   <div class="catalogue__filtres">
+    <div class="catalogue__champ">
+      <label for="filtre-type">{{ traduction.traduire('TYPE.LABEL') }}</label>
+      <select id="filtre-type" [value]="typeSelectionne()" (change)="typeSelectionne.set($any($event.target).value)">
+        <option value="Toutes">{{ traduction.traduire('CATALOG.ALL') }}</option>
+        <option value="test">{{ traduction.traduire('TYPE.test') }}</option>
+        <option value="examen">{{ traduction.traduire('TYPE.examen') }}</option>
+      </select>
+    </div>
+
     <div class="catalogue__champ">
       <label for="recherche-quiz">{{ traduction.traduire('CATALOG.SEARCH_LABEL') }}</label>
       <input

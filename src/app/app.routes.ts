@@ -1,4 +1,5 @@
 import { Routes } from '@angular/router';
+import { professeurGuard } from './core/guards/professeur.guard';
 
 export const routes: Routes = [
   {
@@ -12,6 +13,7 @@ export const routes: Routes = [
   },
   {
     path: 'creer-quiz',
+    canActivate: [professeurGuard],
     loadComponent: () => import('./features/creer-quiz/creer-quiz.component').then(m => m.CreerQuizComponent),
   },
   {

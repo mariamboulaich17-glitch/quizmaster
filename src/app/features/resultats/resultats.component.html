@@ -1,7 +1,9 @@
 @if (resultat(); as partie) {
   <section class="carte">
     <h1>{{ traduction.traduire('RESULTS.TITLE', { quiz: partie.quizTitre }) }}</h1>
-    <div class="score"><bdi>{{ partie.score }} / {{ partie.total }}</bdi></div>
+    <div class="anneau" [style.--taux]="partie.tauxReussite">
+      <div class="score"><bdi>{{ partie.score }} / {{ partie.total }}</bdi></div>
+    </div>
     <div class="pct" [class.bon]="partie.tauxReussite >= 50"><bdi>{{ partie.tauxReussite }} %</bdi></div>
     <p>{{ traduction.traduire(message()) }}</p>
     @if (partie.dureeUtilisee !== undefined) {

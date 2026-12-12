@@ -9,14 +9,33 @@
 .carte {
   text-align: center;
   padding: 1.5rem;
-  border-radius: 14px;
-  background: var(--accent-soft);
-  color: var(--text);
+  border-radius: 1.75rem 1.75rem .4rem;
+  background: var(--ink);
+  color: #fff;
 }
 
-.score { font-size: clamp(2rem, 10vw, 3rem); font-weight: 800; }
-.pct { font-size: 1.4rem; color: var(--danger); }
-.pct.bon { color: var(--success); }
+.anneau {
+  display: grid;
+  place-items: center;
+  inline-size: 11rem;
+  block-size: 11rem;
+  margin: 1rem auto;
+  border-radius: 50%;
+  background: conic-gradient(var(--highlight) calc(var(--taux) * 1%), rgb(255 255 255 / 15%) 0);
+}
+
+.anneau .score {
+  display: grid;
+  place-items: center;
+  inline-size: 9rem;
+  block-size: 9rem;
+  border-radius: 50%;
+  background: var(--ink);
+}
+
+.score { font: 800 2.4rem var(--font-display); }
+.pct { font-size: 1.4rem; color: #ffb1bf; }
+.pct.bon { color: #8ee6c2; }
 .actions { display: flex; flex-wrap: wrap; gap: .6rem; justify-content: center; margin-block-start: 1rem; }
 
 .btn {
@@ -28,7 +47,7 @@
   text-decoration: none;
 }
 
-.btn.secondaire { background: var(--surface); color: var(--accent-text); }
+.btn.secondaire { background: transparent; border-color: rgb(255 255 255 / 50%); color: #fff; }
 
 .detail {
   margin-block: .6rem;
