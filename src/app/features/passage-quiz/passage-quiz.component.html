@@ -1,20 +1,35 @@
 @if (chargement()) {
   <p role="status">{{ traduction.traduire('PLAY.LOADING') }}</p>
 } @else if (quiz(); as actif) {
+<div class="evaluation" [class.evaluation--examen]="estExamen()">
   <header class="entete">
-    <h1>{{ actif.titre }}</h1>
+    <div class="entete__texte">
+      <p class="type-evaluation">
+        {{ traduction.traduire(estExamen() ? 'PLAY.MODE_EXAMEN' : 'PLAY.MODE_TEST') }}
+      </p>
+      <h1><bdi dir="auto">{{ actif.titre }}</bdi></h1>
+    </div>
     @if (pseudo() && !fenetreQuittee()) {
-      <div class="chrono" [class.urgence]="timer.urgence()">
-        {{ traduction.traduire('PLAY.TIMER') }} <bdi>{{ timer.formate() }}</bdi>
+      <div class="chrono" role="timer" [class.urgence]="timer.urgence()">
+        <span>{{ traduction.traduire('PLAY.TIMER') }}</span>
+        <bdi>{{ timer.formate() }}</bdi>
       </div>
     }
   </header>
 
+  <section class="panneau" [attr.aria-label]="actif.titre">
   @if (!actif.questions.length) {
     <p>{{ traduction.traduire('PLAY.UNAVAILABLE') }}</p>
     <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
   } @else if (!pseudo()) {
-    <p>{{ traduction.traduire('PLAY.STAY_ON_QUIZ') }}</p>
+    <div class="metadonnees">
+      <span>{{ traduction.traduire('CARD.QUESTIONS', { nombre: total() }) }}</span>
+      <span>{{ traduction.traduire('CARD.TIME', { duree: dureeParQuestion() }) }}</span>
+    </div>
+    @if (estExamen()) {
+      <p>{{ traduction.traduire('PLAY.EXAM_INTRO') }}</p>
+      <p>{{ traduction.traduire('PLAY.STAY_ON_QUIZ') }}</p>
+    }
     <form class="demarrage" (submit)="demarrer($event)">
       <label for="pseudo">{{ traduction.traduire('PLAY.PSEUDO') }}</label>
       <input
@@ -29,68 +44,107 @@
         [placeholder]="traduction.traduire('PLAY.PSEUDO_PLACEHOLDER')"
         (input)="pseudoSaisi.set(saisie.value)"
       />
-      <button type="submit" class="primaire" [disabled]="!pseudoSaisi().trim()">
+      <button type="submit" class="primaire action-principale" [disabled]="!pseudoSaisi().trim()">
         {{ traduction.traduire('PLAY.START') }}
       </button>
     </form>
+    <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>
   } @else if (fenetreQuittee()) {
-    <p class="quiz-en-pause" role="status">{{ traduction.traduire('PLAY.RETURN_TO_QUIZ') }}</p>
+    <p class="quiz-en-pause encart-info" role="status">
+      {{ traduction.traduire(estDerniere() && reponse() ? 'PLAY.RETURN_TO_SUBMIT' : 'PLAY.RETURN_TO_QUIZ') }}
+    </p>
   } @else if (question(); as courante) {
     @if (passageAutomatique()) {
-      <p class="quiz-question-suivante" role="status">
-        {{ traduction.traduire('PLAY.AUTO_ADVANCE') }}
+      <p class="quiz-question-suivante encart-info" role="status">
+        {{ traduction.traduire(estDerniere() && reponse() ? 'PLAY.RETURN_TO_SUBMIT' : 'PLAY.AUTO_ADVANCE') }}
       </p>
     }
-    <app-barre-progression
-      [courant]="index() + 1"
-      [total]="total()"
-      [libelle]="traduction.traduire('PLAY.PROGRESS', { current: index() + 1, total: total() })"
-    />
-    <div class="score">{{ traduction.traduire('PLAY.SCORE') }} <bdi>{{ score() }} / {{ total() }}</bdi></div>
-    <h2 class="enonce">{{ courante.enonce }}</h2>
+    <div class="progression">
+      <app-barre-progression
+        [courant]="index() + 1"
+        [total]="total()"
+        [libelle]="traduction.traduire('PLAY.PROGRESS', { current: index() + 1, total: total() })"
+      />
+      @if (!estExamen()) {
+        <div class="score">{{ traduction.traduire('PLAY.SCORE') }} <bdi>{{ score() }} / {{ total() }}</bdi></div>
+      }
+    </div>
+    <h2 class="enonce"><bdi dir="auto">{{ courante.enonce }}</bdi></h2>
+
+    @if (!estExamen() && !reponse() && courante.indice; as indice) {
+      <div class="indice encart-info">
+        <button
+          class="indice__bouton"
+          type="button"
+          aria-controls="indice-question"
+          [attr.aria-expanded]="indiceVisible()"
+          (click)="basculerIndice()"
+        >
+          {{ traduction.traduire(indiceVisible() ? 'PLAY.HIDE_HINT' : 'PLAY.SHOW_HINT') }}
+        </button>
+        <p id="indice-question" [hidden]="!indiceVisible()">{{ indice }}</p>
+      </div>
+    }
 
     <div class="options">
-      @for (choix of courante.choix; track choix.id) {
+      @for (choix of courante.choix; track choix.id; let position = $index) {
         <button
           type="button"
           class="option"
-          [class.selectionne]="!reponse() && selection() === choix.id"
-          [class.correcte]="reponse() && courante.bonneReponseId === choix.id"
-          [class.incorrecte]="reponse()?.reponseSelectionneeId === choix.id && courante.bonneReponseId !== choix.id"
+          [class.selectionne]="(!reponse() || estExamen()) && selection() === choix.id"
+          [class.correcte]="correctionTest() && courante.bonneReponseId === choix.id"
+          [class.incorrecte]="correctionTest()?.reponseSelectionneeId === choix.id && courante.bonneReponseId !== choix.id"
           [attr.aria-pressed]="selection() === choix.id"
           [disabled]="!!reponse()"
           (click)="choisir(choix.id)"
         >
-          {{ choix.texte }}
+          <bdi class="option__repere" aria-hidden="true">{{ position + 1 }}</bdi>
+          <bdi dir="auto">{{ choix.texte }}</bdi>
         </button>
       }
     </div>
 
-    @if (reponse(); as correction) {
-      <p class="feedback" role="status" [class.ok]="correction.estCorrecte">
-        @if (correction.estCorrecte) {
-          {{ traduction.traduire('PLAY.CORRECT') }}
-        } @else {
-          {{ traduction.traduire(correction.reponseSelectionneeId === null ? 'PLAY.TIMEOUT' : 'PLAY.INCORRECT') }}
-          {{ traduction.traduire('RESULTS.CORRECT_ANSWER') }} <bdi>{{ correction.texteCorrect }}</bdi>
-        }
-      </p>
+    @if (reponse(); as saisie) {
+      @if (estExamen()) {
+        <p class="confirmation-examen" role="status">
+          {{ traduction.traduire(saisie.reponseSelectionneeId === null ? 'PLAY.EXAM_TIMEOUT' : 'PLAY.EXAM_ANSWER_SAVED') }}
+        </p>
+      } @else if (correctionTest(); as correction) {
+        <div class="correction-test" role="status">
+          <p class="feedback" [class.ok]="correction.estCorrecte">
+            @if (correction.estCorrecte) {
+              {{ traduction.traduire('PLAY.CORRECT') }}
+            } @else {
+              {{ traduction.traduire(correction.reponseSelectionneeId === null ? 'PLAY.TIMEOUT' : 'PLAY.INCORRECT') }}
+              {{ traduction.traduire('RESULTS.CORRECT_ANSWER') }} <bdi>{{ correction.texteCorrect }}</bdi>
+            }
+          </p>
+          <p class="explication">
+            <strong>{{ traduction.traduire('PLAY.EXPLANATION') }}</strong>
+            {{ correction.explication || traduction.traduire('RESULTS.NO_EXPLANATION') }}
+          </p>
+        </div>
+      }
     }
 
     <div class="actions">
       @if (!reponse()) {
-        <button type="button" class="primaire" [disabled]="selection() === null" (click)="valider()">
+        <button type="button" class="primaire action-principale" [disabled]="selection() === null" (click)="valider()">
           {{ traduction.traduire('PLAY.VALIDATE') }}
         </button>
       } @else {
-        <button type="button" class="primaire" (click)="suivant()">
-          {{ traduction.traduire(estDerniere() ? 'PLAY.SHOW_RESULTS' : 'PLAY.NEXT') }}
+        <button type="button" class="primaire action-principale" (click)="suivant()">
+          {{ traduction.traduire(estDerniere() ? (estExamen() ? 'PLAY.SUBMIT_EXAM' : 'PLAY.SHOW_RESULTS') : 'PLAY.NEXT') }}
         </button>
       }
     </div>
   }
+  </section>
 
-  <app-classement [quizId]="actif.id" />
+  @if (!pseudo() && !estExamen()) {
+    <app-classement [quizId]="actif.id" />
+  }
+</div>
 } @else {
   <p>{{ traduction.traduire('PLAY.UNAVAILABLE') }}</p>
   <a routerLink="/catalogue">{{ traduction.traduire('PLAY.BACK') }}</a>

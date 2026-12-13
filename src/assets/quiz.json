@@ -1,6 +1,7 @@
 [
   {
     "id": "quiz-web-1",
+    "mode": "test",
     "titre": "Fondamentaux du Web & HTML/CSS",
     "categorie": "Développement Web",
     "difficulte": "Facile",
@@ -10,61 +11,132 @@
         "id": "q1",
         "enonce": "Quelle balise HTML définit le titre principal d'une page ?",
         "choix": [
-          { "id": "a", "texte": "<header>" },
-          { "id": "b", "texte": "<h1>" },
-          { "id": "c", "texte": "<title>" },
-          { "id": "d", "texte": "<main>" }
+          {
+            "id": "a",
+            "texte": "<header>"
+          },
+          {
+            "id": "b",
+            "texte": "<h1>"
+          },
+          {
+            "id": "c",
+            "texte": "<title>"
+          },
+          {
+            "id": "d",
+            "texte": "<main>"
+          }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "La balise <h1> indique un titre principal dans le contenu. <title> nomme l’onglet du navigateur.",
+        "indice": "Distinguez le titre dans le contenu de la page du titre affiché dans l’onglet."
       },
       {
         "id": "q2",
         "enonce": "Quelle propriété CSS permet d'activer une mise en page flexible sur un conteneur ?",
         "choix": [
-          { "id": "a", "texte": "display: block" },
-          { "id": "b", "texte": "position: flex" },
-          { "id": "c", "texte": "display: flex" },
-          { "id": "d", "texte": "align-items: flex" }
+          {
+            "id": "a",
+            "texte": "display: block"
+          },
+          {
+            "id": "b",
+            "texte": "position: flex"
+          },
+          {
+            "id": "c",
+            "texte": "display: flex"
+          },
+          {
+            "id": "d",
+            "texte": "align-items: flex"
+          }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "display: flex transforme le conteneur en conteneur flexible et organise ses enfants selon un axe.",
+        "indice": "Il s’agit d’un mode d’affichage défini sur le conteneur."
       },
       {
         "id": "q3",
         "enonce": "Quel attribut HTML rend un champ de formulaire obligatoire ?",
         "choix": [
-          { "id": "a", "texte": "required" },
-          { "id": "b", "texte": "validate" },
-          { "id": "c", "texte": "mandatory" },
-          { "id": "d", "texte": "checked" }
+          {
+            "id": "a",
+            "texte": "required"
+          },
+          {
+            "id": "b",
+            "texte": "validate"
+          },
+          {
+            "id": "c",
+            "texte": "mandatory"
+          },
+          {
+            "id": "d",
+            "texte": "checked"
+          }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "L’attribut required déclenche la validation du navigateur si le champ est vide à la remise.",
+        "indice": "Cherchez l’attribut qui oblige à renseigner un champ avant la soumission."
       },
       {
         "id": "q4",
         "enonce": "Quelle unité CSS s'adapte à la largeur de la fenêtre (viewport) ?",
         "choix": [
-          { "id": "a", "texte": "px" },
-          { "id": "b", "texte": "em" },
-          { "id": "c", "texte": "vw" },
-          { "id": "d", "texte": "pt" }
+          {
+            "id": "a",
+            "texte": "px"
+          },
+          {
+            "id": "b",
+            "texte": "em"
+          },
+          {
+            "id": "c",
+            "texte": "vw"
+          },
+          {
+            "id": "d",
+            "texte": "pt"
+          }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "1vw correspond à 1 % de la largeur de la fenêtre d’affichage.",
+        "indice": "Prenez l’unité liée à la largeur de la fenêtre, pas à la taille du texte."
       },
       {
         "id": "q5",
         "enonce": "Quel statut HTTP indique qu'une ressource a été trouvée avec succès ?",
         "choix": [
-          { "id": "a", "texte": "404" },
-          { "id": "b", "texte": "500" },
-          { "id": "c", "texte": "301" },
-          { "id": "d", "texte": "200" }
+          {
+            "id": "a",
+            "texte": "404"
+          },
+          {
+            "id": "b",
+            "texte": "500"
+          },
+          {
+            "id": "c",
+            "texte": "301"
+          },
+          {
+            "id": "d",
+            "texte": "200"
+          }
         ],
-        "bonneReponseId": "d"
+        "bonneReponseId": "d",
+        "explication": "HTTP 200 indique une requête réussie. Les statuts 301, 404 et 500 indiquent respectivement une redirection, une ressource absente et une erreur serveur.",
+        "indice": "Cherchez le seul statut de la famille des requêtes réussies."
       }
     ]
   },
   {
     "id": "quiz-angular-2",
+    "mode": "test",
     "titre": "Angular Moderne & TypeScript",
     "categorie": "Frontend",
     "difficulte": "Moyen",
@@ -74,61 +146,132 @@
         "id": "q1",
         "enonce": "Quelle fonction crée un signal réactif modifiable en Angular ?",
         "choix": [
-          { "id": "a", "texte": "signal()" },
-          { "id": "b", "texte": "effect()" },
-          { "id": "c", "texte": "computed()" },
-          { "id": "d", "texte": "inject()" }
+          {
+            "id": "a",
+            "texte": "signal()"
+          },
+          {
+            "id": "b",
+            "texte": "effect()"
+          },
+          {
+            "id": "c",
+            "texte": "computed()"
+          },
+          {
+            "id": "d",
+            "texte": "inject()"
+          }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "signal() crée une valeur réactive modifiable avec set() ou update().",
+        "indice": "Pensez à une valeur que l’on peut lire et mettre à jour."
       },
       {
         "id": "q2",
         "enonce": "Quelle syntaxe de contrôle remplace *ngIf dans les templates modernes ?",
         "choix": [
-          { "id": "a", "texte": "#if" },
-          { "id": "b", "texte": "@if" },
-          { "id": "c", "texte": "$if" },
-          { "id": "d", "texte": "*if" }
+          {
+            "id": "a",
+            "texte": "#if"
+          },
+          {
+            "id": "b",
+            "texte": "@if"
+          },
+          {
+            "id": "c",
+            "texte": "$if"
+          },
+          {
+            "id": "d",
+            "texte": "*if"
+          }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "Le bloc @if affiche son contenu lorsque son expression est vraie.",
+        "indice": "Le bloc commence par un symbole et se poursuit entre accolades."
       },
       {
         "id": "q3",
         "enonce": "À quoi sert FormArray dans les Reactive Forms ?",
         "choix": [
-          { "id": "a", "texte": "À traduire le formulaire en plusieurs langues" },
-          { "id": "b", "texte": "À gérer une liste dynamique de contrôles ou groupes" },
-          { "id": "c", "texte": "À envoyer un formulaire sans validation" },
-          { "id": "d", "texte": "À remplacer le routeur Angular" }
+          {
+            "id": "a",
+            "texte": "À traduire le formulaire en plusieurs langues"
+          },
+          {
+            "id": "b",
+            "texte": "À gérer une liste dynamique de contrôles ou groupes"
+          },
+          {
+            "id": "c",
+            "texte": "À envoyer un formulaire sans validation"
+          },
+          {
+            "id": "d",
+            "texte": "À remplacer le routeur Angular"
+          }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "FormArray regroupe des contrôles par index et permet d’en ajouter ou d’en retirer dynamiquement.",
+        "indice": "Imaginez un formulaire dont le nombre de champs change à la demande."
       },
       {
         "id": "q4",
         "enonce": "Quel mot-clé TypeScript permet de déclarer une interface exportée ?",
         "choix": [
-          { "id": "a", "texte": "export interface" },
-          { "id": "b", "texte": "public struct" },
-          { "id": "c", "texte": "module interface" },
-          { "id": "d", "texte": "declare type" }
+          {
+            "id": "a",
+            "texte": "export interface"
+          },
+          {
+            "id": "b",
+            "texte": "public struct"
+          },
+          {
+            "id": "c",
+            "texte": "module interface"
+          },
+          {
+            "id": "d",
+            "texte": "declare type"
+          }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "export interface déclare une interface que les autres modules TypeScript peuvent importer.",
+        "indice": "La déclaration doit pouvoir être importée dans un autre fichier."
       },
       {
         "id": "q5",
-        "enonce": "Quelle propriété est recommandée dans @for pour optimiser le rendu de liste ?",
+        "enonce": "Quel mot-clé permet à @for de suivre les éléments d’une liste ?",
         "choix": [
-          { "id": "a", "texte": "key" },
-          { "id": "b", "texte": "indexOnly" },
-          { "id": "c", "texte": "track" },
-          { "id": "d", "texte": "bind" }
+          {
+            "id": "a",
+            "texte": "key"
+          },
+          {
+            "id": "b",
+            "texte": "indexOnly"
+          },
+          {
+            "id": "c",
+            "texte": "track"
+          },
+          {
+            "id": "d",
+            "texte": "bind"
+          }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "Avec track et une clé stable, Angular identifie les éléments et réutilise les vues existantes.",
+        "indice": "Angular utilise une clé pour reconnaître chaque élément."
       }
     ]
   },
   {
     "id": "quiz-algo-3",
+    "mode": "test",
     "titre": "Logique, Données & Architecture",
     "categorie": "Informatique",
     "difficulte": "Difficile",
@@ -138,56 +281,256 @@
         "id": "q1",
         "enonce": "Quelle est la complexité temporelle moyenne d'une recherche dans une table de hachage ?",
         "choix": [
-          { "id": "a", "texte": "O(n)" },
-          { "id": "b", "texte": "O(log n)" },
-          { "id": "c", "texte": "O(1)" },
-          { "id": "d", "texte": "O(n log n)" }
+          {
+            "id": "a",
+            "texte": "O(n)"
+          },
+          {
+            "id": "b",
+            "texte": "O(log n)"
+          },
+          {
+            "id": "c",
+            "texte": "O(1)"
+          },
+          {
+            "id": "d",
+            "texte": "O(n log n)"
+          }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "En moyenne, une fonction de hachage bien répartie localise une entrée en temps constant.",
+        "indice": "On accède généralement à un emplacement calculé directement depuis la clé."
       },
       {
         "id": "q2",
         "enonce": "Quelle méthode convertit un objet JavaScript en chaîne JSON pour localStorage ?",
         "choix": [
-          { "id": "a", "texte": "JSON.parse()" },
-          { "id": "b", "texte": "JSON.stringify()" },
-          { "id": "c", "texte": "Object.toJSON()" },
-          { "id": "d", "texte": "String.fromJSON()" }
+          {
+            "id": "a",
+            "texte": "JSON.parse()"
+          },
+          {
+            "id": "b",
+            "texte": "JSON.stringify()"
+          },
+          {
+            "id": "c",
+            "texte": "Object.toJSON()"
+          },
+          {
+            "id": "d",
+            "texte": "String.fromJSON()"
+          }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "JSON.stringify() sérialise un objet en texte. JSON.parse() effectue l’opération inverse.",
+        "indice": "Le résultat doit être une chaîne de caractères."
       },
       {
         "id": "q3",
         "enonce": "Quel avantage apporte le lazy loading sur les routes d'une application ?",
         "choix": [
-          { "id": "a", "texte": "Charger un module/composant uniquement à la navigation" },
-          { "id": "b", "texte": "Supprimer le besoin de TypeScript" },
-          { "id": "c", "texte": "Sauvegarder automatiquement dans une base SQL" },
-          { "id": "d", "texte": "Désactiver le CSS sur mobile" }
+          {
+            "id": "a",
+            "texte": "Charger un module/composant uniquement à la navigation"
+          },
+          {
+            "id": "b",
+            "texte": "Supprimer le besoin de TypeScript"
+          },
+          {
+            "id": "c",
+            "texte": "Sauvegarder automatiquement dans une base SQL"
+          },
+          {
+            "id": "d",
+            "texte": "Désactiver le CSS sur mobile"
+          }
         ],
-        "bonneReponseId": "a"
+        "bonneReponseId": "a",
+        "explication": "Le chargement différé évite de télécharger le code de chaque route au démarrage.",
+        "indice": "Comparez le travail effectué au démarrage au travail effectué lors de la navigation."
       },
       {
         "id": "q4",
         "enonce": "Dans un signal computed(), quand la valeur dérivée est-elle recalculée ?",
         "choix": [
-          { "id": "a", "texte": "Uniquement au rechargement complet du navigateur" },
-          { "id": "b", "texte": "Toutes les millisecondes en boucle infinie" },
-          { "id": "c", "texte": "Lorsque les signaux dont elle dépend changent" },
-          { "id": "d", "texte": "Uniquement lors d'un clic droit" }
+          {
+            "id": "a",
+            "texte": "Uniquement au rechargement complet du navigateur"
+          },
+          {
+            "id": "b",
+            "texte": "Toutes les millisecondes en boucle infinie"
+          },
+          {
+            "id": "c",
+            "texte": "Lorsque les signaux dont elle dépend changent"
+          },
+          {
+            "id": "d",
+            "texte": "Uniquement lors d'un clic droit"
+          }
         ],
-        "bonneReponseId": "c"
+        "bonneReponseId": "c",
+        "explication": "Angular invalide le calcul quand un signal lu change. La valeur est recalculée à la prochaine lecture.",
+        "indice": "Le calcul est lié aux valeurs réactives lues à l’intérieur."
       },
       {
         "id": "q5",
-        "enonce": "Quelle largeur minimale d'écran est souvent vérifiée pour la compatibilité mobile ?",
+        "enonce": "Quelle largeur minimale le projet QuizMaster doit-il prendre en charge sur mobile ?",
         "choix": [
-          { "id": "a", "texte": "120 px" },
-          { "id": "b", "texte": "320 px" },
-          { "id": "c", "texte": "640 px" },
-          { "id": "d", "texte": "1024 px" }
+          {
+            "id": "a",
+            "texte": "120 px"
+          },
+          {
+            "id": "b",
+            "texte": "320 px"
+          },
+          {
+            "id": "c",
+            "texte": "640 px"
+          },
+          {
+            "id": "d",
+            "texte": "1024 px"
+          }
         ],
-        "bonneReponseId": "b"
+        "bonneReponseId": "b",
+        "explication": "Le cahier des charges fixe une largeur minimale de 320 pixels pour l’interface mobile.",
+        "indice": "Pensez à la largeur d’un petit écran de téléphone, plutôt qu’à celle d’une tablette."
+      }
+    ]
+  },
+  {
+    "id": "examen-angular-2026",
+    "mode": "examen",
+    "titre": "Angular : les bases",
+    "categorie": "Frontend",
+    "difficulte": "Moyen",
+    "dureeParQuestion": 25,
+    "questions": [
+      {
+        "id": "q1",
+        "enonce": "Quel décorateur déclare un composant ?",
+        "choix": [
+          {
+            "id": "a",
+            "texte": "@Component"
+          },
+          {
+            "id": "b",
+            "texte": "@Injectable"
+          },
+          {
+            "id": "c",
+            "texte": "@NgModule"
+          },
+          {
+            "id": "d",
+            "texte": "@Directive"
+          }
+        ],
+        "bonneReponseId": "a",
+        "explication": "@Component associe une classe à un modèle HTML et à des métadonnées comme le sélecteur."
+      },
+      {
+        "id": "q2",
+        "enonce": "Quelle fonction crée un état réactif modifiable ?",
+        "choix": [
+          {
+            "id": "a",
+            "texte": "observable()"
+          },
+          {
+            "id": "b",
+            "texte": "signal()"
+          },
+          {
+            "id": "c",
+            "texte": "subject()"
+          },
+          {
+            "id": "d",
+            "texte": "state()"
+          }
+        ],
+        "bonneReponseId": "b",
+        "explication": "signal() crée un état dont on lit la valeur en appelant le signal et qu’on modifie avec set() ou update()."
+      },
+      {
+        "id": "q3",
+        "enonce": "Quelle syntaxe écrit un bloc conditionnel dans un modèle Angular moderne ?",
+        "choix": [
+          {
+            "id": "a",
+            "texte": "*ngIf"
+          },
+          {
+            "id": "b",
+            "texte": "@if"
+          },
+          {
+            "id": "c",
+            "texte": "[if]"
+          },
+          {
+            "id": "d",
+            "texte": "{{ if }}"
+          }
+        ],
+        "bonneReponseId": "b",
+        "explication": "@if délimite un bloc de contrôle dans le modèle. *ngIf correspond à la syntaxe historique de directive."
+      },
+      {
+        "id": "q4",
+        "enonce": "Quel service permet de naviguer par code ?",
+        "choix": [
+          {
+            "id": "a",
+            "texte": "HttpClient"
+          },
+          {
+            "id": "b",
+            "texte": "FormBuilder"
+          },
+          {
+            "id": "c",
+            "texte": "Router"
+          },
+          {
+            "id": "d",
+            "texte": "ActivatedRoute"
+          }
+        ],
+        "bonneReponseId": "c",
+        "explication": "Le service Router sait changer de route via navigate() ou navigateByUrl(). ActivatedRoute renseigne sur la route en cours."
+      },
+      {
+        "id": "q5",
+        "enonce": "Quelle classe gère une liste dynamique de contrôles de formulaire ?",
+        "choix": [
+          {
+            "id": "a",
+            "texte": "FormGroup"
+          },
+          {
+            "id": "b",
+            "texte": "FormArray"
+          },
+          {
+            "id": "c",
+            "texte": "FormControl"
+          },
+          {
+            "id": "d",
+            "texte": "NgForm"
+          }
+        ],
+        "bonneReponseId": "b",
+        "explication": "FormArray regroupe des contrôles indexés dont le nombre peut évoluer, par exemple la liste des questions d’un quiz."
       }
     ]
   }

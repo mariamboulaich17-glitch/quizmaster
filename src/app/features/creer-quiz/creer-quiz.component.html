@@ -14,6 +14,14 @@
       <h2 class="creer-quiz__sous-titre-bloc">{{ traduction.traduire('CREATE.GENERAL') }}</h2>
 
       <div class="creer-quiz__grille-infos">
+        <div class="champ champ--mode">
+          <label for="mode">{{ traduction.traduire('CREATE.MODE') }}</label>
+          <select id="mode" formControlName="mode" aria-describedby="mode-aide">
+            <option value="test">{{ traduction.traduire('PLAY.MODE_TEST') }}</option>
+            <option value="examen">{{ traduction.traduire('PLAY.MODE_EXAMEN') }}</option>
+          </select>
+          <small id="mode-aide">{{ traduction.traduire(form.controls.mode.value === 'examen' ? 'CATALOG.EXAM_DESCRIPTION' : 'CATALOG.TEST_DESCRIPTION') }}</small>
+        </div>
         <div class="champ">
           <label for="titre">{{ traduction.traduire('CREATE.QUIZ_TITLE') }}</label>
           <input id="titre" type="text" formControlName="titre" [placeholder]="traduction.traduire('CREATE.TITLE_PLACEHOLDER')" />
@@ -125,6 +133,20 @@
                 }
               </select>
             </div>
+
+            <div class="champ">
+              <label [for]="'explication-' + qIndex">{{ traduction.traduire('CREATE.EXPLANATION') }}</label>
+              <input [id]="'explication-' + qIndex" type="text" formControlName="explication" required />
+              @if (soumis() && qGroup.controls.explication.invalid) {
+                <span class="erreur">{{ traduction.traduire('CREATE.EXPLANATION_ERROR') }}</span>
+              }
+            </div>
+            @if (form.controls.mode.value === 'test') {
+              <div class="champ">
+                <label [for]="'indice-' + qIndex">{{ traduction.traduire('CREATE.HINT') }}</label>
+                <input [id]="'indice-' + qIndex" type="text" formControlName="indice" />
+              </div>
+            }
           </div>
         }
       </div>

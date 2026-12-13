@@ -6,7 +6,11 @@
     "LANGUAGE": "Langue",
     "MAIN": "Navigation principale",
     "HISTORY": "Historique",
-    "DARK": "Mode sombre"
+    "DARK": "Mode sombre",
+    "PROFESSOR": "Espace professeur",
+    "STUDENT_LOGIN": "Connexion étudiant",
+    "PROFESSOR_LOGIN": "Connexion professeur",
+    "LOG_OUT": "Se déconnecter"
   },
   "HOME": {
     "BADGE": "Plateforme de quiz interactifs",
@@ -30,7 +34,13 @@
     "EMPTY": "Aucun quiz ne correspond à vos critères.",
     "RESET": "Réinitialiser les filtres",
     "LOADING": "Chargement des quiz…",
-    "LOAD_ERROR": "Impossible de charger les quiz."
+    "LOAD_ERROR": "Impossible de charger les quiz.",
+    "MODE_FILTER": "Type d’évaluation",
+    "MODE_ALL": "Toutes les évaluations",
+    "TESTS": "Tests",
+    "EXAMS": "Examens",
+    "TEST_DESCRIPTION": "Entraînement avec correction immédiate.",
+    "EXAM_DESCRIPTION": "Score et correction après la remise."
   },
   "DIFFICULTY": {
     "Facile": "Facile",
@@ -68,7 +78,11 @@
     "CHOICE": "Choix {numero}",
     "CHOICE_ERROR": "Choix requis.",
     "CORRECT_ANSWER": "Bonne réponse *",
-    "SAVE": "Enregistrer le quiz"
+    "SAVE": "Enregistrer le quiz",
+    "MODE": "Type d’évaluation",
+    "EXPLANATION": "Justification de la bonne réponse",
+    "EXPLANATION_ERROR": "Ajoutez une justification.",
+    "HINT": "Indice pour le test (facultatif)"
   },
   "PLAY": {
     "LOADING": "Chargement du quiz…",
@@ -88,7 +102,17 @@
     "TIMEOUT": "Temps écoulé.",
     "STAY_ON_QUIZ": "Changer d’onglet ou de fenêtre fait passer à la question suivante.",
     "RETURN_TO_QUIZ": "Revenez sur cette fenêtre pour voir la question suivante.",
-    "AUTO_ADVANCE": "Vous avez quitté la fenêtre du quiz. Vous êtes passé à la question suivante."
+    "RETURN_TO_SUBMIT": "La dernière question est terminée. Vous pouvez remettre l’examen.",
+    "AUTO_ADVANCE": "Vous avez quitté la fenêtre du quiz. Vous êtes passé à la question suivante.",
+    "MODE_TEST": "Test",
+    "MODE_EXAMEN": "Examen",
+    "EXPLANATION": "Explication",
+    "SUBMIT_EXAM": "Remettre l’examen",
+    "EXAM_ANSWER_SAVED": "Réponse enregistrée.",
+    "EXAM_TIMEOUT": "Temps écoulé. Aucune réponse validée.",
+    "EXAM_INTRO": "Le score et la correction seront disponibles après la remise.",
+    "SHOW_HINT": "Afficher un indice",
+    "HIDE_HINT": "Masquer l’indice"
   },
   "RESULTS": {
     "TITLE": "Résultats du quiz : {quiz}",
@@ -105,7 +129,11 @@
     "GOOD": "Bon résultat !",
     "RETRY": "Réessayez !",
     "CORRECT": "Correct",
-    "INCORRECT": "Incorrect"
+    "INCORRECT": "Incorrect",
+    "EXPLANATION": "Justification",
+    "NO_EXPLANATION": "Aucune justification fournie.",
+    "ALL_ANSWERS": "Toutes les réponses",
+    "REVIEW_MISTAKES": "À revoir"
   },
   "HISTORY": {
     "TITLE": "Historique des parties",
@@ -114,7 +142,8 @@
     "CATALOG": "Retour au catalogue",
     "QUIZ": "Quiz",
     "SCORE": "Score",
-    "DATE": "Date"
+    "DATE": "Date",
+    "MODE": "Type"
   },
   "LEADERBOARD": {
     "TITLE": "Classement local",
@@ -122,5 +151,37 @@
     "PLAYER": "Joueur",
     "SCORE": "Score",
     "POSITION": "Rang"
+  },
+  "LOGIN": {
+    "TEACHER_TITLE": "Connexion professeur",
+    "STUDENT_TITLE": "Connexion étudiant",
+    "STUDENT_INTRO": "Connectez-vous avec l’e-mail et le numéro Apogée de votre inscription 2026–2027.",
+    "EMAIL": "Adresse e-mail",
+    "PASSWORD": "Mot de passe",
+    "APOGEE": "Numéro Apogée",
+    "EMAIL_ERROR": "Saisissez une adresse e-mail valide.",
+    "REQUIRED": "Ce champ est requis.",
+    "TEACHER_ERROR": "L’e-mail ou le mot de passe est incorrect.",
+    "STUDENT_ERROR": "Aucune inscription 2026–2027 ne correspond à cet e-mail et à ce numéro Apogée.",
+    "SUBMIT": "Se connecter",
+    "DEMO": "Identifiants de démonstration",
+    "DEMO_NOTE": "Ces identifiants fictifs servent à tester l’application locale sans compte de l’établissement.",
+    "BACK": "Retour au catalogue",
+    "APOGEE_FORMAT": "8 chiffres, commençant par 24, 25 ou 26."
+  },
+  "PROFESSOR": {
+    "TITLE": "Espace professeur",
+    "INTRO": "Enregistrez les inscriptions pour donner accès aux quiz aux étudiants inscrits en 2026–2027.",
+    "ENROLL": "Inscrire un étudiant",
+    "NAME": "Nom complet",
+    "YEAR": "Année universitaire",
+    "YEAR_FORMAT": "Format attendu, par exemple 2026-2027.",
+    "SAVE": "Enregistrer l’inscription",
+    "SAVED": "L’inscription a été enregistrée.",
+    "EXISTING": "Cet e-mail ou ce numéro Apogée est déjà utilisé pour cette année.",
+    "INVALID": "Vérifiez le nom, l’e-mail, le numéro Apogée et l’année universitaire.",
+    "LIST": "Inscriptions enregistrées",
+    "EMPTY": "Aucune inscription enregistrée.",
+    "CREATE_ASSESSMENT": "Créer une évaluation"
   }
 }

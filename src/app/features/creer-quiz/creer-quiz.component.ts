@@ -13,13 +13,15 @@ import {
 import { Router, RouterLink } from '@angular/router';
 import { QuizService } from '../../core/services/quiz.service';
 import { TranslationService } from '../../core/services/translation.service';
-import { DifficulteQuiz, Quiz } from '../../shared/models/quiz.model';
+import { DifficulteQuiz, ModeEvaluation, Quiz } from '../../shared/models/quiz.model';
 
 const MIN_QUESTIONS = 5;
 const NB_OPTIONS = 4;
 
 type FormulaireQuestion = FormGroup<{
   enonce: FormControl<string>;
+  explication: FormControl<string>;
+  indice: FormControl<string>;
   options: FormArray<FormControl<string>>;
   bonneReponseIndex: FormControl<number>;
 }>;
@@ -62,6 +64,7 @@ export class CreerQuizComponent {
     titre: this.fb.control('', longueurMinimale(3)),
     categorie: this.fb.control('', longueurMinimale(2)),
     difficulte: this.fb.control<DifficulteQuiz>('Facile', Validators.required),
+    mode: this.fb.control<ModeEvaluation>('test', Validators.required),
     dureeParQuestion: this.fb.control(20, [entier, Validators.min(5), Validators.max(120)]),
     questions: this.fb.array<FormulaireQuestion>([], minimumQuestionsValidator(MIN_QUESTIONS)),
   });
@@ -87,6 +90,8 @@ export class CreerQuizComponent {
 
     return this.fb.group({
       enonce: this.fb.control('', longueurMinimale(4)),
+      explication: this.fb.control('', longueurMinimale(1)),
+      indice: this.fb.control(''),
       options: this.fb.array(options),
       bonneReponseIndex: this.fb.control(0, [entier, Validators.min(0), Validators.max(NB_OPTIONS - 1)]),
     });
@@ -110,17 +115,20 @@ export class CreerQuizComponent {
       return;
     }
 
-    const { titre, categorie, difficulte, dureeParQuestion, questions } = this.form.getRawValue();
-    const instant = Date.now();
+    const { titre, categorie, difficulte, mode, dureeParQuestion, questions } = this.form.getRawValue();
+    const identifiant = globalThis.crypto?.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2)}`;
     const nouveauQuiz: Quiz = {
-      id: `quiz-${instant}`,
+      id: `${mode}-${identifiant}`,
       titre: titre.trim(),
       categorie: categorie.trim(),
       difficulte,
+      mode,
       dureeParQuestion,
-      questions: questions.map(({ enonce, options, bonneReponseIndex }, index) => ({
-        id: `q-${instant}-${index + 1}`,
+      questions: questions.map(({ enonce, options, bonneReponseIndex, explication, indice }, index) => ({
+        id: `q-${index + 1}`,
         enonce: enonce.trim(),
+        explication: explication.trim(),
+        indice: mode === 'test' ? indice.trim() || undefined : undefined,
         choix: options.map((option, position) => ({
           id: `choix-${position + 1}`,
           texte: option.trim(),

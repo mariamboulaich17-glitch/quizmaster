@@ -7,10 +7,27 @@
       </p>
     </div>
 
-    <a class="catalogue__btn-creer" routerLink="/creer-quiz">
-      {{ traduction.traduire('CATALOG.CREATE_BTN') }}
-    </a>
+    @if (session()?.role === 'professeur') {
+      <a class="catalogue__btn-creer" routerLink="/creer-quiz">
+        {{ traduction.traduire('CATALOG.CREATE_BTN') }}
+      </a>
+    }
   </div>
+
+  <fieldset class="catalogue__modes">
+    <legend>{{ traduction.traduire('CATALOG.MODE_FILTER') }}</legend>
+    <div class="catalogue__modes-options">
+      <button type="button" [attr.aria-pressed]="modeSelectionne() === null" (click)="modeSelectionne.set(null)">
+        {{ traduction.traduire('CATALOG.MODE_ALL') }}
+      </button>
+      <button type="button" [attr.aria-pressed]="modeSelectionne() === 'test'" (click)="modeSelectionne.set('test')">
+        {{ traduction.traduire('CATALOG.TESTS') }}
+      </button>
+      <button type="button" [attr.aria-pressed]="modeSelectionne() === 'examen'" (click)="modeSelectionne.set('examen')">
+        {{ traduction.traduire('CATALOG.EXAMS') }}
+      </button>
+    </div>
+  </fieldset>
 
   <div class="catalogue__filtres">
     <div class="catalogue__champ">
@@ -52,21 +69,31 @@
   </div>
 
   @if (chargement()) {
-    <p class="catalogue__etat">{{ traduction.traduire('CATALOG.LOADING') }}</p>
+    <p class="catalogue__etat" role="status">{{ traduction.traduire('CATALOG.LOADING') }}</p>
   } @else if (erreur()) {
-    <p class="catalogue__etat catalogue__etat--erreur">{{ traduction.traduire('CATALOG.LOAD_ERROR') }}</p>
+    <p class="catalogue__etat catalogue__etat--erreur" role="status">{{ traduction.traduire('CATALOG.LOAD_ERROR') }}</p>
   } @else if (quizzesFiltres().length === 0) {
     <div class="catalogue__vide">
-      <p>{{ traduction.traduire('CATALOG.EMPTY') }}</p>
+      <p role="status">{{ traduction.traduire('CATALOG.EMPTY') }}</p>
       <button type="button" class="catalogue__btn-reset" (click)="reinitialiserFiltres()">
         {{ traduction.traduire('CATALOG.RESET') }}
       </button>
     </div>
   } @else {
-    <div class="catalogue__grille">
-      @for (quizItem of quizzesFiltres(); track quizItem.id) {
-        <app-carte-quiz [quiz]="quizItem" />
-      }
-    </div>
+    @for (groupe of groupes(); track groupe.mode) {
+      <section class="catalogue__groupe" [attr.data-mode]="groupe.mode" [attr.aria-labelledby]="'catalogue-' + groupe.mode">
+        <div class="catalogue__groupe-entete">
+          <h2 [id]="'catalogue-' + groupe.mode">
+            {{ traduction.traduire(groupe.mode === 'examen' ? 'CATALOG.EXAMS' : 'CATALOG.TESTS') }}
+          </h2>
+          <p>{{ traduction.traduire(groupe.mode === 'examen' ? 'CATALOG.EXAM_DESCRIPTION' : 'CATALOG.TEST_DESCRIPTION') }}</p>
+        </div>
+        <div class="catalogue__grille">
+          @for (quizItem of groupe.quizzes; track quizItem.id) {
+            <app-carte-quiz [quiz]="quizItem" />
+          }
+        </div>
+      </section>
+    }
   }
 </section>

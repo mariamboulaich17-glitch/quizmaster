@@ -40,11 +40,12 @@
   }
 
   th:first-child {
-    width: 45%;
+    width: 34%;
   }
 
-  th:nth-child(2) {
-    width: 20%;
+  th:nth-child(2),
+  th:nth-child(3) {
+    width: 18%;
   }
 
   &__vide {

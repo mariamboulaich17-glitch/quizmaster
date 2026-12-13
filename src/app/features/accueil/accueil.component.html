@@ -10,9 +10,11 @@
       <a class="accueil__btn accueil__btn--primaire" routerLink="/catalogue">
         {{ traduction.traduire('HOME.CTA_CATALOG') }}
       </a>
-      <a class="accueil__btn accueil__btn--secondaire" routerLink="/creer-quiz">
-        {{ traduction.traduire('HOME.CTA_CREATE') }}
-      </a>
+      @if (session()?.role === 'professeur') {
+        <a class="accueil__btn accueil__btn--secondaire" routerLink="/creer-quiz">
+          {{ traduction.traduire('HOME.CTA_CREATE') }}
+        </a>
+      }
     </div>
   </div>
 

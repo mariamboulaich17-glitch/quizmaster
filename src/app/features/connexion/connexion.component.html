@@ -1,0 +1,80 @@
+<section class="connexion" aria-labelledby="titre-connexion">
+  <header class="connexion__intro">
+    <a class="connexion__retour" routerLink="/catalogue">{{ traduction.traduire('LOGIN.BACK') }}</a>
+    <div>
+      <h1 id="titre-connexion">
+        {{ traduction.traduire(professeur ? 'LOGIN.TEACHER_TITLE' : 'LOGIN.STUDENT_TITLE') }}
+      </h1>
+      <p>{{ traduction.traduire(professeur ? 'PROFESSOR.INTRO' : 'LOGIN.STUDENT_INTRO') }}</p>
+    </div>
+  </header>
+
+  <div class="connexion__panneau">
+    <form [formGroup]="formulaire" (ngSubmit)="connecter()" (input)="erreur.set(false)" novalidate>
+      <div class="champ">
+        <label for="connexion-email">{{ traduction.traduire('LOGIN.EMAIL') }}</label>
+        <input
+          id="connexion-email"
+          type="email"
+          autocomplete="username"
+          dir="ltr"
+          formControlName="email"
+          [attr.aria-invalid]="formulaire.controls.email.touched && formulaire.controls.email.invalid"
+          [attr.aria-describedby]="formulaire.controls.email.touched && formulaire.controls.email.invalid ? 'connexion-email-erreur' : null"
+          required
+        />
+        @if (formulaire.controls.email.touched && formulaire.controls.email.invalid) {
+          <span id="connexion-email-erreur" class="erreur">{{ traduction.traduire('LOGIN.EMAIL_ERROR') }}</span>
+        }
+      </div>
+
+      <div class="champ">
+        <label for="connexion-identifiant">
+          {{ traduction.traduire(professeur ? 'LOGIN.PASSWORD' : 'LOGIN.APOGEE') }}
+        </label>
+        <input
+          id="connexion-identifiant"
+          [type]="professeur ? 'password' : 'text'"
+          [attr.inputmode]="professeur ? null : 'numeric'"
+          [attr.autocomplete]="professeur ? 'current-password' : 'off'"
+          dir="ltr"
+          formControlName="identifiant"
+          [attr.aria-invalid]="formulaire.controls.identifiant.touched && formulaire.controls.identifiant.invalid"
+          [attr.aria-describedby]="formulaire.controls.identifiant.touched && formulaire.controls.identifiant.hasError('required')
+            ? 'connexion-identifiant-erreur'
+            : (professeur ? null : 'connexion-format-apogee')"
+          required
+        />
+        @if (formulaire.controls.identifiant.touched && formulaire.controls.identifiant.hasError('required')) {
+          <span id="connexion-identifiant-erreur" class="erreur">{{ traduction.traduire('LOGIN.REQUIRED') }}</span>
+        }
+        @if (!professeur) {
+          <small
+            id="connexion-format-apogee"
+            [class.erreur]="formulaire.controls.identifiant.touched && formulaire.controls.identifiant.hasError('formatApogee')
+              && !formulaire.controls.identifiant.hasError('required')"
+          >{{ traduction.traduire('LOGIN.APOGEE_FORMAT') }}</small>
+        }
+      </div>
+
+      @if (erreur()) {
+        <p class="erreur" role="alert">
+          {{ traduction.traduire(professeur ? 'LOGIN.TEACHER_ERROR' : 'LOGIN.STUDENT_ERROR') }}
+        </p>
+      }
+
+      <button class="primaire" type="submit">{{ traduction.traduire('LOGIN.SUBMIT') }}</button>
+    </form>
+
+    <details class="demo">
+      <summary>{{ traduction.traduire('LOGIN.DEMO') }}</summary>
+      <p>{{ traduction.traduire('LOGIN.DEMO_NOTE') }}</p>
+      <dl>
+        <dt>{{ traduction.traduire('LOGIN.EMAIL') }}</dt>
+        <dd><bdi>{{ professeur ? 'professeur@quizmaster.example' : 'etu.demo@quizmaster.example' }}</bdi></dd>
+        <dt>{{ traduction.traduire(professeur ? 'LOGIN.PASSWORD' : 'LOGIN.APOGEE') }}</dt>
+        <dd><bdi>{{ professeur ? 'QuizMaster-2027!' : '26000123' }}</bdi></dd>
+      </dl>
+    </details>
+  </div>
+</section>

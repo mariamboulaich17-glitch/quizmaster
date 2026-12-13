@@ -1,6 +1,8 @@
-<article class="carte-quiz">
+<article class="carte-quiz" [attr.data-mode]="quiz().mode ?? 'test'">
   <div class="carte-quiz__entete">
-    <span class="carte-quiz__categorie">{{ quiz().categorie }}</span>
+    <strong class="carte-quiz__mode">
+      {{ traduction.traduire(quiz().mode === 'examen' ? 'PLAY.MODE_EXAMEN' : 'PLAY.MODE_TEST') }}
+    </strong>
     <span
       class="carte-quiz__difficulte"
       [class.carte-quiz__difficulte--facile]="quiz().difficulte === 'Facile'"
@@ -12,6 +14,7 @@
   </div>
 
   <h3 class="carte-quiz__titre">{{ quiz().titre }}</h3>
+  <p class="carte-quiz__categorie">{{ quiz().categorie }}</p>
 
   <p class="carte-quiz__infos">
     <span>{{ traduction.traduire('CARD.QUESTIONS', { nombre: quiz().questions.length }) }}</span>

@@ -1,6 +1,9 @@
 import { Component, DOCUMENT, inject, signal } from '@angular/core';
+import { toSignal } from '@angular/core/rxjs-interop';
+import { AuthService } from './core/services/auth.service';
 import { TranslationService } from './core/services/translation.service';
-import { RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { NavigationEnd, Router, RouterLink, RouterLinkActive, RouterOutlet } from '@angular/router';
+import { filter, map } from 'rxjs';
 
 const CLE_THEME = 'quizmaster_theme_v1';
 
@@ -14,6 +17,13 @@ const CLE_THEME = 'quizmaster_theme_v1';
 export class App {
   readonly traduction = inject(TranslationService);
   private readonly document = inject(DOCUMENT);
+  private readonly auth = inject(AuthService);
+  private readonly router = inject(Router);
+  protected readonly session = this.auth.session;
+  protected readonly navigationVisible = toSignal(this.router.events.pipe(
+    filter(event => event instanceof NavigationEnd),
+    map(() => !this.router.routerState.snapshot.root.firstChild?.data['masquerNavigation']),
+  ), { initialValue: true });
   protected readonly themeSombre = signal(this.lireThemeSombre());
 
   constructor() {
@@ -35,6 +45,11 @@ export class App {
     if (code === 'fr' || code === 'en' || code === 'ar') {
       this.traduction.setLangue(code);
     }
+  }
+
+  protected deconnecter(): void {
+    this.auth.deconnecter();
+    void this.router.navigate(['/catalogue']);
   }
 
   private lireThemeSombre(): boolean {

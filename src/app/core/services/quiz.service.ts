@@ -4,6 +4,8 @@ import { Subscription } from 'rxjs';
 import { Question, Quiz } from '../../shared/models/quiz.model';
 
 const STORAGE_KEY = 'quizmaster_quizzes_v1';
+const CLE_EDITION = 'quizmaster_edition_v1';
+const EDITION = 'evaluations-2026-2027-v2';
 const JSON_URL = 'assets/quiz.json';
 
 interface AncienneQuestion {
@@ -40,10 +42,12 @@ export class QuizService {
     if (sauvegardes && sauvegardes.length > 0) {
       this._quizzes.set(sauvegardes);
       this._chargement.set(false);
-      return;
+      if (this.editionActualisee()) {
+        return;
+      }
     }
 
-    this.chargerQuizzesParDefaut('Impossible de charger les quiz initiaux.');
+    this.chargerQuizzesParDefaut('Impossible de charger les quiz initiaux.', true);
   }
 
   getQuizById(id: string): Quiz | undefined {
@@ -67,20 +71,27 @@ export class QuizService {
     this.chargerQuizzesParDefaut('Erreur lors de la réinitialisation des quiz.');
   }
 
-  private chargerQuizzesParDefaut(messageErreur: string): void {
+  private chargerQuizzesParDefaut(messageErreur: string, conserverExistants = false): void {
     this.requeteParDefaut?.unsubscribe();
     const idsAvantDemande = new Set(this._quizzes().map(quiz => quiz.id));
-    this._chargement.set(true);
+    this._chargement.set(!conserverExistants || this._quizzes().length === 0);
     this._erreur.set(null);
 
     this.requeteParDefaut = this.http.get<Quiz[]>(JSON_URL).subscribe({
       next: (donnees) => {
-        const ajoutes = this._quizzes().filter(quiz => !idsAvantDemande.has(quiz.id));
-        const idsAjoutes = new Set(ajoutes.map(quiz => quiz.id));
         const parDefaut = Array.isArray(donnees) ? donnees : [];
-        const liste = [...parDefaut.filter(quiz => !idsAjoutes.has(quiz.id)), ...ajoutes];
+        const idsParDefaut = new Set(parDefaut.map(quiz => quiz.id));
+        const ajoutes = this._quizzes().filter(quiz => !idsParDefaut.has(quiz.id) &&
+          (conserverExistants || !idsAvantDemande.has(quiz.id)));
+        const liste = [...parDefaut, ...ajoutes];
         this._quizzes.set(liste);
-        this.ecrireLocalStorage(liste);
+        if (this.ecrireLocalStorage(liste)) {
+          try {
+            localStorage.setItem(CLE_EDITION, EDITION);
+          } catch {
+            // Une prochaine ouverture du catalogue réessaiera la mise à jour.
+          }
+        }
         this._chargement.set(false);
       },
       error: () => {
@@ -88,6 +99,14 @@ export class QuizService {
         this._chargement.set(false);
       }
     });
+  }
+
+  private editionActualisee(): boolean {
+    try {
+      return localStorage.getItem(CLE_EDITION) === EDITION;
+    } catch {
+      return false;
+    }
   }
 
   private lireLocalStorage(): Quiz[] | null {
@@ -129,11 +148,12 @@ export class QuizService {
     }
   }
 
-  private ecrireLocalStorage(liste: Quiz[]): void {
+  private ecrireLocalStorage(liste: Quiz[]): boolean {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(liste));
+      return true;
     } catch {
-      // Ignore les erreurs d'accès au stockage si indisponible
+      return false;
     }
   }
 }

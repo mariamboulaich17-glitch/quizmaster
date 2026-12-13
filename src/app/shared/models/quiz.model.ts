@@ -1,4 +1,5 @@
 export type DifficulteQuiz = 'Facile' | 'Moyen' | 'Difficile';
+export type ModeEvaluation = 'test' | 'examen';
 
 export interface Reponse {
   id: string;
@@ -10,6 +11,8 @@ export interface Question {
   enonce: string;
   choix: Reponse[]; // 4 choix par question
   bonneReponseId: string;
+  explication?: string;
+  indice?: string;
 }
 
 export interface Quiz {
@@ -18,6 +21,7 @@ export interface Quiz {
   categorie: string;
   difficulte: DifficulteQuiz;
   dureeParQuestion: number; // en secondes, optionnel si valeur par défaut dans le timer
+  mode?: ModeEvaluation;
   questions: Question[]; // minimum 5 questions
 }
 
@@ -28,6 +32,7 @@ export interface ReponseUtilisateur {
   enonce?: string;
   texteChoisi?: string | null;
   texteCorrect?: string;
+  explication?: string;
 }
 
 export interface Resultat {
@@ -35,6 +40,8 @@ export interface Resultat {
   quizId: string;
   quizTitre: string;
   pseudo?: string;
+  etudiantId?: string;
+  mode?: ModeEvaluation;
   score: number;
   total: number;
   tauxReussite: number;

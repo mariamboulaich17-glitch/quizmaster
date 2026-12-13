@@ -1,0 +1,89 @@
+<section class="espace-prof" aria-labelledby="titre-professeur">
+  <header class="entete-prof">
+    <div>
+      <p class="entete-prof__annee">
+        {{ traduction.traduire('PROFESSOR.YEAR') }} <bdi>{{ anneeUniversitaire }}</bdi>
+      </p>
+      <h1 id="titre-professeur">{{ traduction.traduire('PROFESSOR.TITLE') }}</h1>
+      <p>{{ traduction.traduire('PROFESSOR.INTRO') }}</p>
+    </div>
+    <a class="primaire entete-prof__action" routerLink="/creer-quiz">
+      {{ traduction.traduire('PROFESSOR.CREATE_ASSESSMENT') }}
+    </a>
+  </header>
+
+  <div class="espace-prof__grille">
+    <section class="panneau" aria-labelledby="titre-inscription">
+      <h2 id="titre-inscription">{{ traduction.traduire('PROFESSOR.ENROLL') }}</h2>
+      <form [formGroup]="formulaire" (ngSubmit)="inscrire()" (input)="statut.set(null)" novalidate>
+        <div class="champ">
+          <label for="etudiant-nom">{{ traduction.traduire('PROFESSOR.NAME') }}</label>
+          <input id="etudiant-nom" type="text" formControlName="nom" maxlength="120"
+            [attr.aria-invalid]="formulaire.controls.nom.touched && formulaire.controls.nom.invalid" required />
+        </div>
+        <div class="champ">
+          <label for="etudiant-email">{{ traduction.traduire('LOGIN.EMAIL') }}</label>
+          <input id="etudiant-email" type="email" dir="ltr" formControlName="email" maxlength="254"
+            [attr.aria-invalid]="formulaire.controls.email.touched && formulaire.controls.email.invalid" required />
+        </div>
+        <div class="champ">
+          <label for="etudiant-apogee">{{ traduction.traduire('LOGIN.APOGEE') }}</label>
+          <input id="etudiant-apogee" type="text" inputmode="numeric" dir="ltr" formControlName="apogee" maxlength="32"
+            aria-describedby="format-apogee"
+            [attr.aria-invalid]="formulaire.controls.apogee.touched && formulaire.controls.apogee.invalid" required />
+          <small id="format-apogee" [class.erreur-apogee]="formulaire.controls.apogee.touched && formulaire.controls.apogee.invalid">
+            {{ traduction.traduire('LOGIN.APOGEE_FORMAT') }}
+          </small>
+        </div>
+        <div class="champ">
+          <label for="etudiant-annee">{{ traduction.traduire('PROFESSOR.YEAR') }}</label>
+          <input id="etudiant-annee" type="text" dir="ltr" formControlName="annee" maxlength="9"
+            aria-describedby="format-annee"
+            [attr.aria-invalid]="formulaire.controls.annee.touched && formulaire.controls.annee.invalid" required />
+          <small id="format-annee">{{ traduction.traduire('PROFESSOR.YEAR_FORMAT') }}</small>
+        </div>
+
+        <button class="primaire" type="submit">{{ traduction.traduire('PROFESSOR.SAVE') }}</button>
+      </form>
+
+      @if (statut() === 'ok') {
+        <p class="succes" role="status">{{ traduction.traduire('PROFESSOR.SAVED') }}</p>
+      } @else if (statut()) {
+        <p class="erreur" role="alert">
+          {{ traduction.traduire(statut() === 'existing' ? 'PROFESSOR.EXISTING' : 'PROFESSOR.INVALID') }}
+        </p>
+      }
+    </section>
+
+    <section class="panneau" aria-labelledby="titre-inscrits">
+      <div class="panneau__titre">
+        <h2 id="titre-inscrits">{{ traduction.traduire('PROFESSOR.LIST') }}</h2>
+        <span class="panneau__compteur">{{ inscriptions().length }}</span>
+      </div>
+      @if (inscriptions().length) {
+        <ul class="inscrits">
+          @for (inscription of inscriptions(); track inscription.apogee + '-' + inscription.annee) {
+            <li>
+              <div class="inscrits__identite">
+                <strong><bdi>{{ inscription.nom }}</bdi></strong>
+                <span><bdi>{{ inscription.email }}</bdi></span>
+              </div>
+              <dl class="inscrits__details">
+                <div>
+                  <dt>{{ traduction.traduire('LOGIN.APOGEE') }}</dt>
+                  <dd><bdi>{{ inscription.apogee }}</bdi></dd>
+                </div>
+                <div>
+                  <dt>{{ traduction.traduire('PROFESSOR.YEAR') }}</dt>
+                  <dd><bdi>{{ inscription.annee }}</bdi></dd>
+                </div>
+              </dl>
+            </li>
+          }
+        </ul>
+      } @else {
+        <p>{{ traduction.traduire('PROFESSOR.EMPTY') }}</p>
+      }
+    </section>
+  </div>
+</section>

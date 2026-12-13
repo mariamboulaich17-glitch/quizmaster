@@ -1,9 +1,10 @@
-import { Injectable, signal } from '@angular/core';
+import { computed, inject, Injectable, signal } from '@angular/core';
 import {
   EntreeClassement,
   ReponseUtilisateur,
   Resultat
 } from '../../shared/models/quiz.model';
+import { AuthService } from './auth.service';
 
 const CLE_HISTORIQUE = 'quizmaster_historique_v1';
 const CLE_CLASSEMENT = 'quizmaster_classement_v1';
@@ -38,6 +39,9 @@ function estResultat(valeur: unknown): valeur is Resultat {
   return estObjet(valeur) && typeof valeur['id'] === 'string' &&
     typeof valeur['quizId'] === 'string' && typeof valeur['quizTitre'] === 'string' &&
     (valeur['pseudo'] === undefined || typeof valeur['pseudo'] === 'string') &&
+    (valeur['etudiantId'] === undefined ||
+      (typeof valeur['etudiantId'] === 'string' && valeur['etudiantId'].trim().length > 0)) &&
+    (valeur['mode'] === undefined || valeur['mode'] === 'test' || valeur['mode'] === 'examen') &&
     scoreValide(valeur['score'], valeur['total']) && estDate(valeur['date']) &&
     typeof valeur['tauxReussite'] === 'number' && Number.isFinite(valeur['tauxReussite']) &&
     Array.isArray(valeur['details']) && valeur['details'].every(estReponse);
@@ -69,9 +73,17 @@ function ecrireListe<T>(cle: string, liste: T[]): void {
 }
 
 function dernieresParties(parties: Resultat[]): Resultat[] {
+  const compteParEtudiant = new Map<string | undefined, number>();
   return parties
     .sort((a, b) => Date.parse(b.date) - Date.parse(a.date))
-    .slice(0, TAILLE_HISTORIQUE);
+    .filter(({ etudiantId }) => {
+      const nombre = compteParEtudiant.get(etudiantId) ?? 0;
+      if (nombre >= TAILLE_HISTORIQUE) {
+        return false;
+      }
+      compteParEtudiant.set(etudiantId, nombre + 1);
+      return true;
+    });
 }
 
 function meilleuresPerformances(performances: PerformanceEnregistree[]): PerformanceEnregistree[] {
@@ -91,20 +103,37 @@ function meilleuresPerformances(performances: PerformanceEnregistree[]): Perform
 
 @Injectable({ providedIn: 'root' })
 export class PartiesService {
+  private readonly auth = inject(AuthService);
   private readonly parties = signal(dernieresParties(lireListe(CLE_HISTORIQUE, estResultat)));
   private readonly performances = signal(meilleuresPerformances(lireListe(CLE_CLASSEMENT, estPerformance)));
 
-  readonly historique = this.parties.asReadonly();
+  // Les anciennes parties sans compte sont regroupées sous undefined. Les autres rôles n'ont pas d'historique.
+  private readonly proprietaire = computed(() => {
+    const session = this.auth.session();
+    if (!session) {
+      return undefined;
+    }
+    return session.role === 'etudiant' ? session.id : null;
+  });
+
+  readonly historique = computed(() => {
+    const etudiantId = this.proprietaire();
+    return etudiantId === null ? [] : this.parties().filter((partie) => partie.etudiantId === etudiantId);
+  });
 
   enregistrerPartie(resultat: Resultat): void {
+    const etudiantId = this.proprietaire();
     const historique = this.parties();
     const classement = this.performances();
-    if (!estResultat(resultat) || historique.some((partie) => partie.id === resultat.id) ||
+    if (etudiantId === null || !estResultat(resultat) ||
+        (resultat.etudiantId !== undefined && resultat.etudiantId !== etudiantId) ||
+        historique.some((partie) => partie.id === resultat.id) ||
         classement.some((performance) => performance.partieId === resultat.id)) {
       return;
     }
 
-    const nouvellesParties = dernieresParties([resultat, ...historique]);
+    const partie = etudiantId === undefined ? resultat : { ...resultat, etudiantId };
+    const nouvellesParties = dernieresParties([partie, ...historique]);
     this.parties.set(nouvellesParties);
     ecrireListe(CLE_HISTORIQUE, nouvellesParties);
 
@@ -127,8 +156,14 @@ export class PartiesService {
   }
 
   effacerHistorique(): void {
-    this.parties.set([]);
-    ecrireListe(CLE_HISTORIQUE, []);
+    const etudiantId = this.proprietaire();
+    if (etudiantId === null) {
+      return;
+    }
+
+    const historiqueRestant = this.parties().filter((partie) => partie.etudiantId !== etudiantId);
+    this.parties.set(historiqueRestant);
+    ecrireListe(CLE_HISTORIQUE, historiqueRestant);
   }
 
   classementPour(quizId: string): EntreeClassement[] {

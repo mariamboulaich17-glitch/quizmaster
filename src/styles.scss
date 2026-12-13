@@ -1,23 +1,23 @@
 :root {
   color-scheme: light;
   --surface: #fff;
-  --surface-page: #f8fafc;
-  --surface-muted: #f1f5f9;
+  --surface-page: #f6f7fc;
+  --surface-muted: #eef0f8;
   --text: #0f172a;
   --text-muted: #475569;
-  --border: #cbd5e1;
-  --accent: #2563eb;
+  --border: #cbd3e4;
+  --accent: #4338ca;
   --on-accent: #fff;
-  --accent-soft: #eff6ff;
-  --accent-text: #1d4ed8;
+  --accent-soft: #eeecff;
+  --accent-text: #3730a3;
   --danger: #b91c1c;
   --danger-bg: #fef2f2;
   --success: #166534;
   --success-bg: #dcfce7;
   --warning: #854d0e;
   --warning-bg: #fef9c3;
-  --focus: #2563eb;
-  --shadow: 0 2px 8px rgb(15 23 42 / 8%);
+  --focus: #4338ca;
+  --shadow: 0 12px 32px rgb(40 48 90 / 8%);
 }
 
 :root[data-theme='dark'] {
@@ -28,17 +28,17 @@
   --text: #f1f5f9;
   --text-muted: #bdccdf;
   --border: #64758d;
-  --accent: #9ac7ff;
+  --accent: #b8b4ff;
   --on-accent: #101827;
-  --accent-soft: #213b60;
-  --accent-text: #a9ceff;
+  --accent-soft: #302e58;
+  --accent-text: #d2cfff;
   --danger: #ffb4b4;
   --danger-bg: #3e242d;
   --success: #91e4ac;
   --success-bg: #17362f;
   --warning: #ffe095;
   --warning-bg: #413523;
-  --focus: #a9ceff;
+  --focus: #d2cfff;
   --shadow: 0 2px 8px rgb(0 0 0 / 35%);
 }
 
@@ -46,6 +46,12 @@ body {
   margin: 0;
   background-color: var(--surface-page);
   color: var(--text);
+  font-family: system-ui, "Segoe UI", sans-serif;
+  line-height: 1.55;
+}
+
+:root[lang='ar'] body {
+  font-family: Tahoma, "Segoe UI", sans-serif;
 }
 
 a {
@@ -55,4 +61,26 @@ a {
 :focus-visible {
   outline: 2px solid var(--focus);
   outline-offset: 2px;
+}
+
+.action-principale {
+  min-block-size: 2.95rem;
+  padding: .65rem 1.15rem;
+  border: 1px solid transparent;
+  border-radius: .75rem;
+  background: var(--accent);
+  color: var(--on-accent);
+  font: inherit;
+  font-weight: 740;
+  cursor: pointer;
+
+  &:hover:not(:disabled) { filter: brightness(.93); }
+  &:disabled { opacity: .58; cursor: not-allowed; }
+}
+
+.encart-info {
+  padding: .75rem .9rem;
+  border-radius: .75rem;
+  background: var(--accent-soft);
+  color: var(--accent-text);
 }

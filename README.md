@@ -1,5 +1,27 @@
 # Quizmaster
 
+## Essayer les évaluations 2026–2027
+
+Depuis le dossier du projet, lancez `npm ci` puis `npm start`. Ouvrez
+[QuizMaster en local](http://localhost:4200/).
+
+| Rôle de démonstration | Adresse | Apogée ou mot de passe |
+| --- | --- | --- |
+| Étudiant | `etu.demo@quizmaster.example` | `26000123` |
+| Professeur | `professeur@quizmaster.example` | `QuizMaster-2027!` |
+
+Le professeur peut inscrire un étudiant et créer un test ou un examen en
+indiquant une justification par question. L’étudiant se connecte avec le couple
+e-mail et Apogée associé à une inscription 2026–2027. L’Apogée compte huit chiffres
+et débute par l’année du bac, sur deux chiffres (`24`, `25` ou `26`).
+Les tests peuvent proposer des indices et donnent une correction immédiate. Les examens
+affichent la note, la correction et le classement après la remise.
+
+Les comptes sont fictifs. Le projet Angular fonctionne sans serveur, avec
+des sessions, des inscriptions et des résultats conservés dans le navigateur.
+Pour un examen réel, l’authentification, la validation des inscriptions
+et la correction doivent être prises en charge par un serveur.
+
 This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.0.
 
 ## Development server

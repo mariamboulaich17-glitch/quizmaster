@@ -13,6 +13,7 @@
       <thead>
         <tr>
           <th scope="col">{{ traduction.traduire('HISTORY.QUIZ') }}</th>
+          <th scope="col">{{ traduction.traduire('HISTORY.MODE') }}</th>
           <th scope="col">{{ traduction.traduire('HISTORY.SCORE') }}</th>
           <th scope="col">{{ traduction.traduire('HISTORY.DATE') }}</th>
         </tr>
@@ -21,6 +22,13 @@
         @for (partie of parties.historique(); track partie.id) {
           <tr>
             <td><bdi>{{ partie.quizTitre }}</bdi></td>
+            <td>
+              @if (partie.mode) {
+                {{ traduction.traduire(partie.mode === 'examen' ? 'PLAY.MODE_EXAMEN' : 'PLAY.MODE_TEST') }}
+              } @else {
+                —
+              }
+            </td>
             <td><bdi dir="ltr">{{ partie.score }} / {{ partie.total }}</bdi></td>
             <td><time [attr.datetime]="partie.date">{{ afficherDate(partie.date) }}</time></td>
           </tr>

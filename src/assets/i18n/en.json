@@ -6,7 +6,11 @@
     "CREATE": "Create Quiz",
     "MAIN": "Main navigation",
     "HISTORY": "History",
-    "DARK": "Dark mode"
+    "DARK": "Dark mode",
+    "PROFESSOR": "Professor dashboard",
+    "STUDENT_LOGIN": "Student sign-in",
+    "PROFESSOR_LOGIN": "Professor sign-in",
+    "LOG_OUT": "Sign out"
   },
   "HOME": {
     "BADGE": "Interactive Quiz Platform",
@@ -30,7 +34,13 @@
     "EMPTY": "No quiz matches your filters.",
     "RESET": "Reset filters",
     "LOADING": "Loading quizzes…",
-    "LOAD_ERROR": "Could not load the quizzes."
+    "LOAD_ERROR": "Could not load the quizzes.",
+    "MODE_FILTER": "Assessment type",
+    "MODE_ALL": "All assessments",
+    "TESTS": "Tests",
+    "EXAMS": "Exams",
+    "TEST_DESCRIPTION": "Practice with immediate feedback.",
+    "EXAM_DESCRIPTION": "Score and feedback after submission."
   },
   "DIFFICULTY": {
     "Facile": "Easy",
@@ -68,7 +78,11 @@
     "CHOICE": "Choice {numero}",
     "CHOICE_ERROR": "Enter a choice.",
     "CORRECT_ANSWER": "Correct answer *",
-    "SAVE": "Save quiz"
+    "SAVE": "Save quiz",
+    "MODE": "Assessment type",
+    "EXPLANATION": "Explanation for the correct answer",
+    "EXPLANATION_ERROR": "Enter an explanation.",
+    "HINT": "Test hint (optional)"
   },
   "PLAY": {
     "LOADING": "Loading quiz…",
@@ -88,7 +102,17 @@
     "TIMEOUT": "Time is up.",
     "STAY_ON_QUIZ": "Switching tabs or windows moves you to the next question.",
     "RETURN_TO_QUIZ": "Return to this window to see the next question.",
-    "AUTO_ADVANCE": "You left the quiz window and moved to the next question."
+    "RETURN_TO_SUBMIT": "The last question is finished. You can submit the exam.",
+    "AUTO_ADVANCE": "You left the quiz window and moved to the next question.",
+    "MODE_TEST": "Test",
+    "MODE_EXAMEN": "Exam",
+    "EXPLANATION": "Explanation",
+    "SUBMIT_EXAM": "Submit exam",
+    "EXAM_ANSWER_SAVED": "Answer saved.",
+    "EXAM_TIMEOUT": "Time is up. No answer was submitted.",
+    "EXAM_INTRO": "The score and explanations will be available after submission.",
+    "SHOW_HINT": "Show a hint",
+    "HIDE_HINT": "Hide the hint"
   },
   "RESULTS": {
     "TITLE": "Quiz results: {quiz}",
@@ -105,7 +129,11 @@
     "GOOD": "Good result!",
     "RETRY": "Try again!",
     "CORRECT": "Correct",
-    "INCORRECT": "Incorrect"
+    "INCORRECT": "Incorrect",
+    "EXPLANATION": "Explanation",
+    "NO_EXPLANATION": "No explanation provided.",
+    "ALL_ANSWERS": "All answers",
+    "REVIEW_MISTAKES": "To review"
   },
   "HISTORY": {
     "TITLE": "Game history",
@@ -114,7 +142,8 @@
     "CATALOG": "Back to catalog",
     "QUIZ": "Quiz",
     "SCORE": "Score",
-    "DATE": "Date"
+    "DATE": "Date",
+    "MODE": "Type"
   },
   "LEADERBOARD": {
     "TITLE": "Local leaderboard",
@@ -122,5 +151,37 @@
     "PLAYER": "Player",
     "SCORE": "Score",
     "POSITION": "Rank"
+  },
+  "LOGIN": {
+    "TEACHER_TITLE": "Teacher sign-in",
+    "STUDENT_TITLE": "Student sign-in",
+    "STUDENT_INTRO": "Sign in with your email and Apogée number from your 2026–2027 enrollment.",
+    "EMAIL": "Email address",
+    "PASSWORD": "Password",
+    "APOGEE": "Apogée number",
+    "EMAIL_ERROR": "Enter a valid email address.",
+    "REQUIRED": "This field is required.",
+    "TEACHER_ERROR": "The email address or password is incorrect.",
+    "STUDENT_ERROR": "No 2026–2027 enrollment matches this email address and Apogée number.",
+    "SUBMIT": "Sign in",
+    "DEMO": "Demo credentials",
+    "DEMO_NOTE": "Use these fictional credentials to test the local app without an institutional account.",
+    "BACK": "Back to catalog",
+    "APOGEE_FORMAT": "8 digits, starting with 24, 25 or 26."
+  },
+  "PROFESSOR": {
+    "TITLE": "Teacher area",
+    "INTRO": "Add enrollments to give students enrolled in 2026–2027 access to the quizzes.",
+    "ENROLL": "Enroll a student",
+    "NAME": "Full name",
+    "YEAR": "Academic year",
+    "YEAR_FORMAT": "Expected format, for example 2026-2027.",
+    "SAVE": "Save enrollment",
+    "SAVED": "Enrollment saved.",
+    "EXISTING": "This email address or Apogée number is already in use for this year.",
+    "INVALID": "Check the name, email address, Apogée number and academic year.",
+    "LIST": "Saved enrollments",
+    "EMPTY": "No enrollments have been saved.",
+    "CREATE_ASSESSMENT": "Create an assessment"
   }
 }

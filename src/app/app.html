@@ -1,3 +1,4 @@
+@if (navigationVisible()) {
 <header class="navbar">
   <div class="navbar__conteneur">
     <a class="navbar__logo" routerLink="/">QuizMaster</a>
@@ -11,8 +12,15 @@
         {{ traduction.traduire('NAV.HOME') }}
       </a>
       <a routerLink="/catalogue" routerLinkActive="actif">{{ traduction.traduire('NAV.CATALOG') }}</a>
-      <a routerLink="/creer-quiz" routerLinkActive="actif">{{ traduction.traduire('NAV.CREATE') }}</a>
-      <a routerLink="/historique" routerLinkActive="actif">{{ traduction.traduire('NAV.HISTORY') }}</a>
+      @if (session()?.role === 'professeur') {
+        <a routerLink="/professeur" routerLinkActive="actif">{{ traduction.traduire('NAV.PROFESSOR') }}</a>
+        <a routerLink="/creer-quiz" routerLinkActive="actif">{{ traduction.traduire('NAV.CREATE') }}</a>
+      } @else if (session()?.role === 'etudiant') {
+        <a routerLink="/historique" routerLinkActive="actif">{{ traduction.traduire('NAV.HISTORY') }}</a>
+      } @else {
+        <a routerLink="/connexion/etudiant" routerLinkActive="actif">{{ traduction.traduire('NAV.STUDENT_LOGIN') }}</a>
+        <a routerLink="/connexion/professeur" routerLinkActive="actif">{{ traduction.traduire('NAV.PROFESSOR_LOGIN') }}</a>
+      }
       <label class="navbar__langue">
         {{ traduction.traduire('NAV.LANGUAGE') }}
         <select #menuLangue [value]="traduction.langue()" (change)="changerLangue(menuLangue.value)">
@@ -30,9 +38,15 @@
       >
         <span aria-hidden="true">☾</span> {{ traduction.traduire('NAV.DARK') }}
       </button>
+      @if (session()) {
+        <button type="button" class="navbar__theme" (click)="deconnecter()">
+          {{ traduction.traduire('NAV.LOG_OUT') }}
+        </button>
+      }
     </nav>
   </div>
 </header>
+}
 
 <main class="contenu-principal">
   <router-outlet />

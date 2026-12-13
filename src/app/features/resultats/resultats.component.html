@@ -1,34 +1,85 @@
 @if (resultat(); as partie) {
-  <section class="carte">
-    <h1>{{ traduction.traduire('RESULTS.TITLE', { quiz: partie.quizTitre }) }}</h1>
-    <div class="score"><bdi>{{ partie.score }} / {{ partie.total }}</bdi></div>
-    <div class="pct" [class.bon]="partie.tauxReussite >= 50"><bdi>{{ partie.tauxReussite }} %</bdi></div>
-    <p>{{ traduction.traduire(message()) }}</p>
-    @if (partie.dureeUtilisee !== undefined) {
-      <p>{{ traduction.traduire('RESULTS.ELAPSED') }} <bdi>{{ formaterTemps(partie.dureeUtilisee) }}</bdi></p>
-    }
+  <section class="carte" aria-labelledby="titre-resultats">
+    <div class="resume">
+      <p class="type-evaluation">
+        {{ traduction.traduire(mode() === 'examen' ? 'PLAY.MODE_EXAMEN' : 'PLAY.MODE_TEST') }}
+      </p>
+      <h1 id="titre-resultats">{{ traduction.traduire('RESULTS.TITLE', { quiz: partie.quizTitre }) }}</h1>
+      <p class="message">{{ traduction.traduire(message()) }}</p>
+      @if (partie.dureeUtilisee !== undefined) {
+        <p class="temps">{{ traduction.traduire('RESULTS.ELAPSED') }} <bdi>{{ formaterTemps(partie.dureeUtilisee) }}</bdi></p>
+      }
+      <div class="actions">
+        <a class="btn" [routerLink]="['/quiz', partie.quizId]">{{ traduction.traduire('RESULTS.REPLAY') }}</a>
+        <a class="btn secondaire" routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+      </div>
+    </div>
 
-    <div class="actions">
-      <a class="btn" [routerLink]="['/quiz', partie.quizId]">{{ traduction.traduire('RESULTS.REPLAY') }}</a>
-      <a class="btn secondaire" routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+    <div class="performance">
+      <div class="performance__entete">
+        <span>{{ traduction.traduire('HISTORY.SCORE') }}</span>
+        <span class="pct"><bdi>{{ partie.tauxReussite }} %</bdi></span>
+      </div>
+      <div class="score"><bdi>{{ partie.score }} / {{ partie.total }}</bdi></div>
+      <progress
+        [value]="partie.score"
+        [max]="partie.total"
+        [attr.aria-label]="traduction.traduire('HISTORY.SCORE')"
+      ></progress>
     </div>
   </section>
 
-  <h2>{{ traduction.traduire('RESULTS.REVIEW') }}</h2>
-  @for (detail of details(); track detail.questionId; let numero = $index) {
-    <article class="detail" [class.juste]="detail.estCorrecte">
-      <h3>{{ numero + 1 }}. {{ detail.enonce }}</h3>
-      <strong>{{ traduction.traduire(detail.estCorrecte ? 'RESULTS.CORRECT' : 'RESULTS.INCORRECT') }}</strong>
-      <p>
-        {{ traduction.traduire('RESULTS.YOUR_ANSWER') }}
-        <bdi>{{ detail.texteChoisi ?? traduction.traduire('RESULTS.UNANSWERED') }}</bdi>
-      </p>
-      @if (!detail.estCorrecte && detail.texteCorrect !== undefined) {
-        <p>{{ traduction.traduire('RESULTS.CORRECT_ANSWER') }} <bdi>{{ detail.texteCorrect }}</bdi></p>
+  <div class="apres-remise">
+    <section class="revision" aria-labelledby="titre-correction">
+      <div class="revision__entete">
+        <h2 id="titre-correction">{{ traduction.traduire('RESULTS.REVIEW') }}</h2>
+        @if (erreurs().length > 0) {
+          <div class="filtres">
+            <button type="button" [attr.aria-pressed]="!erreursSeulement()" (click)="erreursSeulement.set(false)">
+              {{ traduction.traduire('RESULTS.ALL_ANSWERS') }}
+            </button>
+            <button type="button" [attr.aria-pressed]="erreursSeulement()" (click)="erreursSeulement.set(true)">
+              {{ traduction.traduire('RESULTS.REVIEW_MISTAKES') }} <bdi>{{ erreurs().length }}</bdi>
+            </button>
+          </div>
+        }
+      </div>
+
+      @for (detail of detailsAffiches(); track detail.questionId) {
+        <article class="detail" [class.juste]="detail.estCorrecte" [class.sans-reponse]="detail.reponseSelectionneeId === null">
+          <header class="detail__entete">
+            <h3>{{ detail.numero }}. {{ detail.enonce }}</h3>
+            <span class="etat">
+              {{ traduction.traduire(detail.estCorrecte ? 'RESULTS.CORRECT' :
+                detail.reponseSelectionneeId === null ? 'RESULTS.UNANSWERED' : 'RESULTS.INCORRECT') }}
+            </span>
+          </header>
+
+          <dl class="reponses">
+            <div>
+              <dt>{{ traduction.traduire('RESULTS.YOUR_ANSWER') }}</dt>
+              <dd><bdi>{{ detail.texteChoisi ?? traduction.traduire('RESULTS.UNANSWERED') }}</bdi></dd>
+            </div>
+            @if (!detail.estCorrecte && detail.texteCorrect !== undefined) {
+              <div>
+                <dt>{{ traduction.traduire('RESULTS.CORRECT_ANSWER') }}</dt>
+                <dd><bdi>{{ detail.texteCorrect }}</bdi></dd>
+              </div>
+            }
+          </dl>
+          <p class="justification">
+            <strong>{{ traduction.traduire('RESULTS.EXPLANATION') }}</strong>
+            {{ detail.explication || traduction.traduire('RESULTS.NO_EXPLANATION') }}
+          </p>
+        </article>
       }
-    </article>
-  }
+    </section>
+
+    <app-classement [quizId]="partie.quizId" />
+  </div>
 } @else {
-  <p>{{ traduction.traduire('RESULTS.EMPTY') }}</p>
-  <a routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+  <section class="resultats-vides">
+    <p>{{ traduction.traduire('RESULTS.EMPTY') }}</p>
+    <a class="btn" routerLink="/catalogue">{{ traduction.traduire('RESULTS.BACK') }}</a>
+  </section>
 }
