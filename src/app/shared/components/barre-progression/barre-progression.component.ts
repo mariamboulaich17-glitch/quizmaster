@@ -1,58 +1,55 @@
-import { Component, computed, input } from '@angular/core';
+import { ChangeDetectionStrategy, Component, computed, inject, input, output } from '@angular/core';
+import { TranslationService } from '../../../core/services/translation.service';
+import { EtatSegment } from '../../models/session.model';
 
+/** Barre segmentée : un segment par question, colorée selon son état, cliquable en mode examen. */
 @Component({
   selector: 'app-barre-progression',
   standalone: true,
+  changeDetection: ChangeDetectionStrategy.OnPush,
   template: `
-    <div class="libelle">{{ libelleAffiche() }}</div>
-    <div
-      class="piste"
-      role="progressbar"
-      [attr.aria-label]="libelleAffiche()"
-      [attr.aria-valuenow]="pourcentage()"
-      aria-valuemin="0"
-      aria-valuemax="100"
-    >
-      <div class="rempli" [style.width.%]="pourcentage()"></div>
+    <div class="entete">
+      <span>{{ traduction.traduire('PLAY.PROGRESS', { current: courant(), total: total() }) }}</span>
+      <span class="pct">{{ pourcentage() }} %</span>
+    </div>
+    <div class="segments" role="list">
+      @for (etat of segments(); track $index) {
+        <button type="button" class="seg" role="listitem"
+                [attr.data-etat]="etat"
+                [class.courant]="$index + 1 === courant()"
+                [attr.aria-current]="$index + 1 === courant() ? 'step' : null"
+                [attr.aria-label]="traduction.traduire('CREATE.QUESTION', { numero: $index + 1 }) + ' : ' + traduction.traduire('SESSION.ETAT_' + etat)"
+                [disabled]="!navigable()"
+                (click)="aller.emit($index)"></button>
+      }
     </div>
   `,
-  styles: `
-    .libelle {
-      margin-block-end: 0.25rem;
-      font-size: 0.85rem;
-      color: var(--text-muted);
-    }
-
-    .piste {
-      height: 10px;
-      overflow: hidden;
-      border-radius: 999px;
-      background: var(--surface-muted);
-    }
-
-    .rempli {
-      height: 100%;
-      background: var(--accent);
-      transition: width 0.3s ease;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .rempli {
-        transition: none;
-      }
-    }
-  `,
+  styles: [`
+    :host { display: block; margin: .75rem 0; }
+    .entete { display: flex; justify-content: space-between; font-size: .85rem; opacity: .8; margin-bottom: .35rem; }
+    .segments { display: flex; gap: 3px; }
+    .seg { flex: 1; height: 10px; min-width: 4px; border: 0; padding: 0; border-radius: 4px;
+      background: var(--qm-piste, #d1d5db); transition: background .25s, transform .15s; }
+    .seg:not(:disabled) { cursor: pointer; }
+    .seg:not(:disabled):hover { transform: scaleY(1.5); }
+    .seg[data-etat='repondue'] { background: var(--accent); }
+    .seg[data-etat='marquee'] { background: #f59e0b; }
+    .seg[data-etat='correcte'] { background: #16a34a; }
+    .seg[data-etat='incorrecte'] { background: #dc2626; }
+    .seg[data-etat='ignoree'] { background: #9ca3af; }
+    .seg.courant { outline: 2px solid var(--qm-primaire, #4f46e5); outline-offset: 2px; }
+  `],
 })
 export class BarreProgressionComponent {
-  readonly courant = input.required<number>();
-  readonly total = input.required<number>();
-  readonly libelle = input('');
-  readonly libelleAffiche = computed(
-    () => this.libelle() || `Question ${this.courant()} / ${this.total()}`,
+  readonly traduction = inject(TranslationService);
+  courant = input.required<number>(); // 1..total
+  total = input.required<number>();
+  etats = input<EtatSegment[]>([]);
+  navigable = input(false);
+  aller = output<number>(); // index 0-based
+
+  segments = computed<EtatSegment[]>(() =>
+    Array.from({ length: this.total() }, (_, i) => this.etats()[i] ?? 'vide')
   );
-  readonly pourcentage = computed(() => {
-    const total = this.total();
-    const courant = Math.min(total, Math.max(0, this.courant()));
-    return total > 0 ? Math.round((courant / total) * 100) : 0;
-  });
+  pourcentage = computed(() => (this.total() ? Math.round((this.courant() / this.total()) * 100) : 0));
 }
